@@ -1,0 +1,48 @@
+name: Revisar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  servidor:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm test
+        working-directory: servidor
+      - name: Instalar en Windows como lo haría una persona
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          .\windows\Instalar.ps1 -SinPreguntas
+          $e = Invoke-RestMethod http://localhost:8377/api/estado
+          if (-not $e.nuevo) { throw 'El servidor no respondió como nuevo' }
+          .\windows\Desinstalar.ps1
+          if (-not (Test-Path "$env:ProgramData\AgendaFinanzas\datos\agenda.db")) { throw 'Desinstalar no debe borrar los datos' }
+  apple:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: iPhone, iPad y Apple Watch
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project AgendaFinanzas.xcodeproj -scheme AgendaFinanzas -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*\.swift|BUILD|\.swift:[0-9]+" || exit 1
+          ls /tmp/dd/Build/Products/Debug-iphonesimulator/AgendaFinanzas.app/Watch
+      - name: Mac, con pruebas contra el servidor
+        working-directory: apple
+        run: |
+          set -o pipefail
+          PUERTO=8390 DATOS=/tmp/datos node ../servidor/servidor.js & sleep 3
+          curl -sf -X POST localhost:8390/api/registro -H 'Content-Type: application/json' -d '{"usuario":"diego","nombre":"Diego","clave":"una-clave-larga"}'
+          TEST_RUNNER_PRUEBA_SERVIDOR=http://localhost:8390 xcodebuild -project AgendaFinanzas.xcodeproj -scheme AgendaFinanzas -destination 'platform=macOS' -derivedDataPath /tmp/dm CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual test | grep -E "error:|Test Case|TEST|skipped"
