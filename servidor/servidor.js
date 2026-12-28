@@ -267,5 +267,6 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const puerto = Number(process.env.PUERTO ?? 8377);
   const datos = path.resolve(process.env.DATOS ?? path.join(AQUI, '..', 'datos'));
-  crearServidor({ datos }).servidor.listen(puerto, process.env.DIRECCION ?? '0.0.0.0', () => console.log(`Agenda Finanzas lista en http://localhost:${puerto}\nDatos en ${datos}`));
+  // Sin DIRECCION escucha en IPv4 e IPv6: Windows prueba primero localhost por IPv6.
+  crearServidor({ datos }).servidor.listen(puerto, process.env.DIRECCION, () => console.log(`Agenda Finanzas lista en http://localhost:${puerto}\nDatos en ${datos}`));
 }
