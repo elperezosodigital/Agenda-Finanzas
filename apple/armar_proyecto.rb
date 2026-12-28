@@ -19,11 +19,13 @@ poner = lambda do |t, carpeta|
   t.resources_build_phase.add_file_reference(g.new_file('Assets.xcassets')) if File.directory?("#{carpeta}/Assets.xcassets")
 end
 poner.(app, 'Compartido'); poner.(app, 'App'); poner.(reloj, 'Compartido'); poner.(reloj, 'Reloj'); poner.(pruebas, 'Pruebas')
+privacidad = p.main_group['Compartido'].new_file('PrivacyInfo.xcprivacy')
+[app, reloj].each { |t| t.resources_build_phase.add_file_reference(privacidad) }
 %w[App-Info.plist Reloj-Info.plist App.entitlements].each { |f| p.main_group.new_file(f) }
 app.build_configurations.each do |c|
   c.build_settings.merge!(comunes, 'PRODUCT_BUNDLE_IDENTIFIER' => ID, 'INFOPLIST_FILE' => 'App-Info.plist', 'SDKROOT' => 'auto',
     'SUPPORTED_PLATFORMS' => 'iphoneos iphonesimulator macosx', 'SUPPORTS_MACCATALYST' => 'NO', 'TARGETED_DEVICE_FAMILY' => '1,2', 'MACOSX_DEPLOYMENT_TARGET' => '14.0',
-    'CODE_SIGN_ENTITLEMENTS[sdk=macosx*]' => 'App.entitlements', 'INFOPLIST_KEY_NSCameraUsageDescription' => 'Para tomar fotos de sus recibos.',
+    'CODE_SIGN_ENTITLEMENTS[sdk=macosx*]' => 'App.entitlements', 'INFOPLIST_KEY_LSApplicationCategoryType' => 'public.app-category.productivity', 'INFOPLIST_KEY_NSCameraUsageDescription' => 'Para tomar fotos de sus recibos.',
     'INFOPLIST_KEY_NSLocalNetworkUsageDescription' => 'Para conectarse a su servidor en la casa.',
     'INFOPLIST_KEY_UIApplicationSceneManifest_Generation' => 'YES', 'INFOPLIST_KEY_UILaunchScreen_Generation' => 'YES',
     'INFOPLIST_KEY_UISupportedInterfaceOrientations' => 'UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',

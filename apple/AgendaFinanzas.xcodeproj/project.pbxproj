@@ -7,48 +7,50 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		109054A00CDFB98EE1AE12C3 /* RelojApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FCE3FDC3E0BA71EEFFAD91C /* RelojApp.swift */; };
-		12E9612DDE30C12B1893FC0D /* Formato.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D13D293B2E304BBFD83B07 /* Formato.swift */; };
-		17A220F32D7339631D4189AC /* AgendaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 498A4CD08B9834443A8D43F7 /* AgendaApp.swift */; };
-		2CE17312D09760C5776155CD /* Siri.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF03D4A1A0369349CD7C9D7F /* Siri.swift */; };
-		41B9CB721C470B233B50D640 /* Cliente.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4107B62764D8D07B5CC51280 /* Cliente.swift */; };
-		47944CE9297BD6DE9BBFDD8A /* FormatoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F19287B2C4385616D0C48B5 /* FormatoTests.swift */; };
-		541B6C6809300EBAB6925C2B /* Formato.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D13D293B2E304BBFD83B07 /* Formato.swift */; };
-		5C7638E3F83754507550EF89 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CE912C21FBF0051B98B76FD /* Assets.xcassets */; };
-		6A788435C04052F243DDC3D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7884B0156E3AF7CE9E539DC /* Assets.xcassets */; };
-		8269F7E9E2ED1E2A74F37230 /* Cliente.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4107B62764D8D07B5CC51280 /* Cliente.swift */; };
-		8B64CBE5DED372864B3944ED /* Siri.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF03D4A1A0369349CD7C9D7F /* Siri.swift */; };
-		A436E4459B5E79E4558A63E3 /* Formulario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 345866593F33FF24DC84995B /* Formulario.swift */; };
-		CAC0C200A4EB562D55FE2449 /* Pantallas.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD782696ACC92FF45786BC9 /* Pantallas.swift */; };
-		D527DA783B4C8FCED626FC16 /* AgendaReloj.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2520007765D63850EBB3769D /* AgendaReloj.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		DD49BA98120C46DF6CF231D2 /* Avisos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0B049B545FEDE8A6E7A866 /* Avisos.swift */; };
+		042D658AD678F0E3141A688B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2EA24E150FE1EE60649CFDC0 /* PrivacyInfo.xcprivacy */; };
+		1DF7553BC4B19C9477AE5C32 /* Cliente.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330C2770F4A677C9AA84EC2B /* Cliente.swift */; };
+		20343C2FEED8B0592DB9309B /* Formato.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890726D61BBD9C3534720AC4 /* Formato.swift */; };
+		2352AEABC1A02E7CF80D3B51 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 996D8A24C708B3A8BE1CEC79 /* Assets.xcassets */; };
+		27C2B46F0403255F6329C4D7 /* Siri.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B14D9AFA5843FB9BDDD4FB /* Siri.swift */; };
+		2D486FAFE8CE7EB25824B50C /* Formato.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890726D61BBD9C3534720AC4 /* Formato.swift */; };
+		441E7DBDB9CF4AD6DDF158EA /* Pantallas.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FF60F32D6A95E432982ACA /* Pantallas.swift */; };
+		495262CDAC94F0E7BB28FF79 /* AgendaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264088348B1DAE9E46D28463 /* AgendaApp.swift */; };
+		4A4D4095180C073107F09479 /* Siri.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B14D9AFA5843FB9BDDD4FB /* Siri.swift */; };
+		5C7E880472D34D30473892B3 /* Avisos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F7C98ADB35C67AA2048DAC /* Avisos.swift */; };
+		7BE1B214AE6072F85ED63141 /* Cliente.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330C2770F4A677C9AA84EC2B /* Cliente.swift */; };
+		8C9009B9AFC7671E2E2851CB /* RelojApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8148666CD4655AA57E37BBAA /* RelojApp.swift */; };
+		8E394B871A1F0E08A2225295 /* AgendaReloj.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 77AA23686502ECF9FB76DE1F /* AgendaReloj.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8FDF04BD7935833553B9C7EA /* Formulario.swift in Sources */ = {isa = PBXBuildFile; fileRef = A023542A0AFC8ED73516E0EF /* Formulario.swift */; };
+		963B065C1D9849AA80B9313B /* FormatoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C47F514059EF71D42487C5E3 /* FormatoTests.swift */; };
+		9F7A90BCB33C1590BC408DB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CE3EDA795C9A89485FD3E10 /* Assets.xcassets */; };
+		BACC36131FAA6DB40D0055C9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2EA24E150FE1EE60649CFDC0 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		4366197D087393951343852A /* PBXContainerItemProxy */ = {
+		102CDFB4855F5A9564A025CD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 398BA7F85411D59DD295F902 /* Project object */;
+			containerPortal = 2F54F43474CE57BC77542703 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = CDBEEF89D1851027CEDC5BDB;
+			remoteGlobalIDString = E8A2F61955F829B2B108EB29;
 			remoteInfo = AgendaReloj;
 		};
-		9D00146BF3381D44EF691971 /* PBXContainerItemProxy */ = {
+		B089096DBC4713C31F3B05B5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 398BA7F85411D59DD295F902 /* Project object */;
+			containerPortal = 2F54F43474CE57BC77542703 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 7D03ACDBF93807704277D085;
+			remoteGlobalIDString = 1DA9DE61E78F87FDC15DAFF0;
 			remoteInfo = AgendaFinanzas;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		C6928B0E452CC9B084154648 /* Embed Watch Content */ = {
+		4B47911E601D1900A082DD6F /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				D527DA783B4C8FCED626FC16 /* AgendaReloj.app in Embed Watch Content */,
+				8E394B871A1F0E08A2225295 /* AgendaReloj.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -56,44 +58,45 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0F19287B2C4385616D0C48B5 /* FormatoTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FormatoTests.swift; sourceTree = "<group>"; };
-		16F033361AC82CFAEAB9DAFD /* Reloj-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Reloj-Info.plist"; sourceTree = "<group>"; };
-		1CE912C21FBF0051B98B76FD /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		2520007765D63850EBB3769D /* AgendaReloj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgendaReloj.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		345866593F33FF24DC84995B /* Formulario.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Formulario.swift; sourceTree = "<group>"; };
-		4107B62764D8D07B5CC51280 /* Cliente.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cliente.swift; sourceTree = "<group>"; };
-		498A4CD08B9834443A8D43F7 /* AgendaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaApp.swift; sourceTree = "<group>"; };
-		5FCE3FDC3E0BA71EEFFAD91C /* RelojApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RelojApp.swift; sourceTree = "<group>"; };
-		65709B263ECE916C6D4B2B7B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		729D8ED560AA74B48334CF58 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
-		7C0B049B545FEDE8A6E7A866 /* Avisos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Avisos.swift; sourceTree = "<group>"; };
-		A65B3357F3A917990269C5ED /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
-		AA449A2CB52826B9A55F0E41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		ACD9AEFF22AF442A07F4C130 /* AgendaFinanzas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgendaFinanzas.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AF03D4A1A0369349CD7C9D7F /* Siri.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Siri.swift; sourceTree = "<group>"; };
-		AFD782696ACC92FF45786BC9 /* Pantallas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pantallas.swift; sourceTree = "<group>"; };
-		C1B7C9DED3877BBF533AD110 /* Pruebas.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Pruebas.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		D7884B0156E3AF7CE9E539DC /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		D7D13D293B2E304BBFD83B07 /* Formato.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Formato.swift; sourceTree = "<group>"; };
-		DD1E4FDDF1D0DCF974785D79 /* App-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		072F01448DA8919E1065F04D /* AgendaFinanzas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgendaFinanzas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BD025695E01D0B8ECCEFB9E /* Pruebas.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Pruebas.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		264088348B1DAE9E46D28463 /* AgendaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaApp.swift; sourceTree = "<group>"; };
+		2EA24E150FE1EE60649CFDC0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		330C2770F4A677C9AA84EC2B /* Cliente.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cliente.swift; sourceTree = "<group>"; };
+		38FD9FF3E0AC6BF3E0CA0C71 /* App-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		39F7C98ADB35C67AA2048DAC /* Avisos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Avisos.swift; sourceTree = "<group>"; };
+		59D3E677FE5D72F3FAFD4CC8 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		6CE3EDA795C9A89485FD3E10 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		70B14D9AFA5843FB9BDDD4FB /* Siri.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Siri.swift; sourceTree = "<group>"; };
+		77AA23686502ECF9FB76DE1F /* AgendaReloj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgendaReloj.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8148666CD4655AA57E37BBAA /* RelojApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RelojApp.swift; sourceTree = "<group>"; };
+		890726D61BBD9C3534720AC4 /* Formato.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Formato.swift; sourceTree = "<group>"; };
+		996D8A24C708B3A8BE1CEC79 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A023542A0AFC8ED73516E0EF /* Formulario.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Formulario.swift; sourceTree = "<group>"; };
+		A9A114315C9842D887C861AB /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		B1EA00A87F089A02B058FC02 /* Reloj-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Reloj-Info.plist"; sourceTree = "<group>"; };
+		C47F514059EF71D42487C5E3 /* FormatoTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FormatoTests.swift; sourceTree = "<group>"; };
+		D3FF60F32D6A95E432982ACA /* Pantallas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pantallas.swift; sourceTree = "<group>"; };
+		D59C83E92E0DBA9DD1605193 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		EBD1BA6D972F25C1EEC09D58 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		3D081275D7D812E0509B1DB3 /* Frameworks */ = {
+		316F38ED51BDFD78E5C0DB91 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9AF9333E7896BCEF9FA794A2 /* Frameworks */ = {
+		76D7725741BDE4174FDBAF35 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F0F3C36359FF8D66C4EE1F1E /* Frameworks */ = {
+		F3D8EED0AE8F07E95CD24AFC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -103,103 +106,104 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		03C7275861CB2FE415EA24AC /* iOS */ = {
+		1058B36401F2C3BFC5E224F4 /* Pruebas */ = {
 			isa = PBXGroup;
 			children = (
-				65709B263ECE916C6D4B2B7B /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		0D07EAB89D5D577AF2A4D140 /* OS X */ = {
-			isa = PBXGroup;
-			children = (
-				A65B3357F3A917990269C5ED /* Cocoa.framework */,
-			);
-			name = "OS X";
-			sourceTree = "<group>";
-		};
-		1D51BEB0E7EC2FE58D568AC4 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				03C7275861CB2FE415EA24AC /* iOS */,
-				BF6BB2FBC4D5195176FAD8F3 /* watchOS */,
-				0D07EAB89D5D577AF2A4D140 /* OS X */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		5BCDFEFBCD935F6C0EBC2919 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				498A4CD08B9834443A8D43F7 /* AgendaApp.swift */,
-				7C0B049B545FEDE8A6E7A866 /* Avisos.swift */,
-				345866593F33FF24DC84995B /* Formulario.swift */,
-				AFD782696ACC92FF45786BC9 /* Pantallas.swift */,
-				D7884B0156E3AF7CE9E539DC /* Assets.xcassets */,
-			);
-			name = App;
-			path = App;
-			sourceTree = "<group>";
-		};
-		61AEC47CFC8F3C5210B88C70 /* Pruebas */ = {
-			isa = PBXGroup;
-			children = (
-				0F19287B2C4385616D0C48B5 /* FormatoTests.swift */,
+				C47F514059EF71D42487C5E3 /* FormatoTests.swift */,
 			);
 			name = Pruebas;
 			path = Pruebas;
 			sourceTree = "<group>";
 		};
-		BF6BB2FBC4D5195176FAD8F3 /* watchOS */ = {
+		2E7DA47CB1A0444B0B44D419 /* OS X */ = {
 			isa = PBXGroup;
 			children = (
-				AA449A2CB52826B9A55F0E41 /* Foundation.framework */,
+				EBD1BA6D972F25C1EEC09D58 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		2EC86FC6AB46BA7D95A97F22 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				D59C83E92E0DBA9DD1605193 /* Foundation.framework */,
 			);
 			name = watchOS;
 			sourceTree = "<group>";
 		};
-		C0406367D91E4A8DF3CDE537 /* Compartido */ = {
+		30F3445E20ABECF4B3007EBC /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				4107B62764D8D07B5CC51280 /* Cliente.swift */,
-				D7D13D293B2E304BBFD83B07 /* Formato.swift */,
-				AF03D4A1A0369349CD7C9D7F /* Siri.swift */,
+				59D3E677FE5D72F3FAFD4CC8 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		84A63DE422796858C5A60FEF /* Compartido */ = {
+			isa = PBXGroup;
+			children = (
+				330C2770F4A677C9AA84EC2B /* Cliente.swift */,
+				890726D61BBD9C3534720AC4 /* Formato.swift */,
+				70B14D9AFA5843FB9BDDD4FB /* Siri.swift */,
+				2EA24E150FE1EE60649CFDC0 /* PrivacyInfo.xcprivacy */,
 			);
 			name = Compartido;
 			path = Compartido;
 			sourceTree = "<group>";
 		};
-		D4C17AF48C056FBFA2F89BAB = {
+		A323CC59D777FEA266CBC6A2 = {
 			isa = PBXGroup;
 			children = (
-				E5F5FD3C2A79C6E4FEE7B056 /* Products */,
-				1D51BEB0E7EC2FE58D568AC4 /* Frameworks */,
-				C0406367D91E4A8DF3CDE537 /* Compartido */,
-				5BCDFEFBCD935F6C0EBC2919 /* App */,
-				E8CA8E4E4CC9EC805AD713F1 /* Reloj */,
-				61AEC47CFC8F3C5210B88C70 /* Pruebas */,
-				DD1E4FDDF1D0DCF974785D79 /* App-Info.plist */,
-				16F033361AC82CFAEAB9DAFD /* Reloj-Info.plist */,
-				729D8ED560AA74B48334CF58 /* App.entitlements */,
+				D77622D65A1F6AF7B68D9FC7 /* Products */,
+				AC32CD298AD8BF63A5D35DA2 /* Frameworks */,
+				84A63DE422796858C5A60FEF /* Compartido */,
+				C8A053AC0452CCD931CF55DC /* App */,
+				F2E529A6B0E7BFBBDEC22D6D /* Reloj */,
+				1058B36401F2C3BFC5E224F4 /* Pruebas */,
+				38FD9FF3E0AC6BF3E0CA0C71 /* App-Info.plist */,
+				B1EA00A87F089A02B058FC02 /* Reloj-Info.plist */,
+				A9A114315C9842D887C861AB /* App.entitlements */,
 			);
 			sourceTree = "<group>";
 		};
-		E5F5FD3C2A79C6E4FEE7B056 /* Products */ = {
+		AC32CD298AD8BF63A5D35DA2 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				ACD9AEFF22AF442A07F4C130 /* AgendaFinanzas.app */,
-				2520007765D63850EBB3769D /* AgendaReloj.app */,
-				C1B7C9DED3877BBF533AD110 /* Pruebas.xctest */,
+				30F3445E20ABECF4B3007EBC /* iOS */,
+				2EC86FC6AB46BA7D95A97F22 /* watchOS */,
+				2E7DA47CB1A0444B0B44D419 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C8A053AC0452CCD931CF55DC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				264088348B1DAE9E46D28463 /* AgendaApp.swift */,
+				39F7C98ADB35C67AA2048DAC /* Avisos.swift */,
+				A023542A0AFC8ED73516E0EF /* Formulario.swift */,
+				D3FF60F32D6A95E432982ACA /* Pantallas.swift */,
+				996D8A24C708B3A8BE1CEC79 /* Assets.xcassets */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		D77622D65A1F6AF7B68D9FC7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				072F01448DA8919E1065F04D /* AgendaFinanzas.app */,
+				77AA23686502ECF9FB76DE1F /* AgendaReloj.app */,
+				0BD025695E01D0B8ECCEFB9E /* Pruebas.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		E8CA8E4E4CC9EC805AD713F1 /* Reloj */ = {
+		F2E529A6B0E7BFBBDEC22D6D /* Reloj */ = {
 			isa = PBXGroup;
 			children = (
-				5FCE3FDC3E0BA71EEFFAD91C /* RelojApp.swift */,
-				1CE912C21FBF0051B98B76FD /* Assets.xcassets */,
+				8148666CD4655AA57E37BBAA /* RelojApp.swift */,
+				6CE3EDA795C9A89485FD3E10 /* Assets.xcassets */,
 			);
 			name = Reloj;
 			path = Reloj;
@@ -208,32 +212,50 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7D03ACDBF93807704277D085 /* AgendaFinanzas */ = {
+		1DA9DE61E78F87FDC15DAFF0 /* AgendaFinanzas */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F76929D1B0735AEC560BB847 /* Build configuration list for PBXNativeTarget "AgendaFinanzas" */;
+			buildConfigurationList = CCCFD1E841AE494E938939D5 /* Build configuration list for PBXNativeTarget "AgendaFinanzas" */;
 			buildPhases = (
-				16EA12A5A040F84360881DE8 /* Sources */,
-				F0F3C36359FF8D66C4EE1F1E /* Frameworks */,
-				29B785A5287D6D95023501D9 /* Resources */,
-				C6928B0E452CC9B084154648 /* Embed Watch Content */,
+				56F1D870E828C3ED4A9B1816 /* Sources */,
+				316F38ED51BDFD78E5C0DB91 /* Frameworks */,
+				CBB90F2EC8E037ED65A7A7D8 /* Resources */,
+				4B47911E601D1900A082DD6F /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				A91E3214CB756AFF2BF1FFAF /* PBXTargetDependency */,
+				5558FC6DD199B8BEF03E36FA /* PBXTargetDependency */,
 			);
 			name = AgendaFinanzas;
 			productName = AgendaFinanzas;
-			productReference = ACD9AEFF22AF442A07F4C130 /* AgendaFinanzas.app */;
+			productReference = 072F01448DA8919E1065F04D /* AgendaFinanzas.app */;
 			productType = "com.apple.product-type.application";
 		};
-		CDBEEF89D1851027CEDC5BDB /* AgendaReloj */ = {
+		2037A223BFF0B983834DA6D0 /* Pruebas */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = E7882B503FA483F46A757ED2 /* Build configuration list for PBXNativeTarget "AgendaReloj" */;
+			buildConfigurationList = 14BD9C256E4248F251FB094B /* Build configuration list for PBXNativeTarget "Pruebas" */;
 			buildPhases = (
-				E55535B722FD01493E6C6E4A /* Sources */,
-				3D081275D7D812E0509B1DB3 /* Frameworks */,
-				81C80D27EE6D0303DC685E97 /* Resources */,
+				1BAE20E2C5E670985C1A016F /* Sources */,
+				F3D8EED0AE8F07E95CD24AFC /* Frameworks */,
+				24E8F1027B721AA6A512E98C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				76841E8786ADBB8C42B7329A /* PBXTargetDependency */,
+			);
+			name = Pruebas;
+			productName = Pruebas;
+			productReference = 0BD025695E01D0B8ECCEFB9E /* Pruebas.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E8A2F61955F829B2B108EB29 /* AgendaReloj */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 543E73C605698F9293EACA45 /* Build configuration list for PBXNativeTarget "AgendaReloj" */;
+			buildPhases = (
+				0A9C70CFA10FF3FF6905925A /* Sources */,
+				76D7725741BDE4174FDBAF35 /* Frameworks */,
+				D219DFDE314502C8D401AB43 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -241,37 +263,19 @@
 			);
 			name = AgendaReloj;
 			productName = AgendaReloj;
-			productReference = 2520007765D63850EBB3769D /* AgendaReloj.app */;
+			productReference = 77AA23686502ECF9FB76DE1F /* AgendaReloj.app */;
 			productType = "com.apple.product-type.application";
-		};
-		D6E7F26A09730B9AE0501E1A /* Pruebas */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 2333A896CCD86D38EA073157 /* Build configuration list for PBXNativeTarget "Pruebas" */;
-			buildPhases = (
-				15095A11D6166C317CB6D5F9 /* Sources */,
-				9AF9333E7896BCEF9FA794A2 /* Frameworks */,
-				322880491B4C8D6E5343D501 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				E5FE8BAF4903F8241BABD681 /* PBXTargetDependency */,
-			);
-			name = Pruebas;
-			productName = Pruebas;
-			productReference = C1B7C9DED3877BBF533AD110 /* Pruebas.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		398BA7F85411D59DD295F902 /* Project object */ = {
+		2F54F43474CE57BC77542703 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = 48CB5D97D4A1430057A19ED0 /* Build configuration list for PBXProject "AgendaFinanzas" */;
+			buildConfigurationList = 733C17A6EE214784C24228A9 /* Build configuration list for PBXProject "AgendaFinanzas" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = es;
 			hasScannedForEncodings = 0;
@@ -279,134 +283,184 @@
 				es,
 				Base,
 			);
-			mainGroup = D4C17AF48C056FBFA2F89BAB;
+			mainGroup = A323CC59D777FEA266CBC6A2;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
-			productRefGroup = E5F5FD3C2A79C6E4FEE7B056 /* Products */;
+			productRefGroup = D77622D65A1F6AF7B68D9FC7 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7D03ACDBF93807704277D085 /* AgendaFinanzas */,
-				CDBEEF89D1851027CEDC5BDB /* AgendaReloj */,
-				D6E7F26A09730B9AE0501E1A /* Pruebas */,
+				1DA9DE61E78F87FDC15DAFF0 /* AgendaFinanzas */,
+				E8A2F61955F829B2B108EB29 /* AgendaReloj */,
+				2037A223BFF0B983834DA6D0 /* Pruebas */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		29B785A5287D6D95023501D9 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				6A788435C04052F243DDC3D2 /* Assets.xcassets in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		322880491B4C8D6E5343D501 /* Resources */ = {
+		24E8F1027B721AA6A512E98C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		81C80D27EE6D0303DC685E97 /* Resources */ = {
+		CBB90F2EC8E037ED65A7A7D8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5C7638E3F83754507550EF89 /* Assets.xcassets in Resources */,
+				2352AEABC1A02E7CF80D3B51 /* Assets.xcassets in Resources */,
+				042D658AD678F0E3141A688B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D219DFDE314502C8D401AB43 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F7A90BCB33C1590BC408DB4 /* Assets.xcassets in Resources */,
+				BACC36131FAA6DB40D0055C9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		15095A11D6166C317CB6D5F9 /* Sources */ = {
+		0A9C70CFA10FF3FF6905925A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				47944CE9297BD6DE9BBFDD8A /* FormatoTests.swift in Sources */,
+				1DF7553BC4B19C9477AE5C32 /* Cliente.swift in Sources */,
+				20343C2FEED8B0592DB9309B /* Formato.swift in Sources */,
+				27C2B46F0403255F6329C4D7 /* Siri.swift in Sources */,
+				8C9009B9AFC7671E2E2851CB /* RelojApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		16EA12A5A040F84360881DE8 /* Sources */ = {
+		1BAE20E2C5E670985C1A016F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				41B9CB721C470B233B50D640 /* Cliente.swift in Sources */,
-				12E9612DDE30C12B1893FC0D /* Formato.swift in Sources */,
-				2CE17312D09760C5776155CD /* Siri.swift in Sources */,
-				17A220F32D7339631D4189AC /* AgendaApp.swift in Sources */,
-				DD49BA98120C46DF6CF231D2 /* Avisos.swift in Sources */,
-				A436E4459B5E79E4558A63E3 /* Formulario.swift in Sources */,
-				CAC0C200A4EB562D55FE2449 /* Pantallas.swift in Sources */,
+				963B065C1D9849AA80B9313B /* FormatoTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E55535B722FD01493E6C6E4A /* Sources */ = {
+		56F1D870E828C3ED4A9B1816 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8269F7E9E2ED1E2A74F37230 /* Cliente.swift in Sources */,
-				541B6C6809300EBAB6925C2B /* Formato.swift in Sources */,
-				8B64CBE5DED372864B3944ED /* Siri.swift in Sources */,
-				109054A00CDFB98EE1AE12C3 /* RelojApp.swift in Sources */,
+				7BE1B214AE6072F85ED63141 /* Cliente.swift in Sources */,
+				2D486FAFE8CE7EB25824B50C /* Formato.swift in Sources */,
+				4A4D4095180C073107F09479 /* Siri.swift in Sources */,
+				495262CDAC94F0E7BB28FF79 /* AgendaApp.swift in Sources */,
+				5C7E880472D34D30473892B3 /* Avisos.swift in Sources */,
+				8FDF04BD7935833553B9C7EA /* Formulario.swift in Sources */,
+				441E7DBDB9CF4AD6DDF158EA /* Pantallas.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		A91E3214CB756AFF2BF1FFAF /* PBXTargetDependency */ = {
+		5558FC6DD199B8BEF03E36FA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = AgendaReloj;
 			platformFilter = ios;
-			target = CDBEEF89D1851027CEDC5BDB /* AgendaReloj */;
-			targetProxy = 4366197D087393951343852A /* PBXContainerItemProxy */;
+			target = E8A2F61955F829B2B108EB29 /* AgendaReloj */;
+			targetProxy = 102CDFB4855F5A9564A025CD /* PBXContainerItemProxy */;
 		};
-		E5FE8BAF4903F8241BABD681 /* PBXTargetDependency */ = {
+		76841E8786ADBB8C42B7329A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = AgendaFinanzas;
-			target = 7D03ACDBF93807704277D085 /* AgendaFinanzas */;
-			targetProxy = 9D00146BF3381D44EF691971 /* PBXContainerItemProxy */;
+			target = 1DA9DE61E78F87FDC15DAFF0 /* AgendaFinanzas */;
+			targetProxy = B089096DBC4713C31F3B05B5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		252F5CB184DBA8AB5FAA0D87 /* Release */ = {
+		1319A4B8B84311FB723885E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "App-Info.plist";
+				INFOPLIST_FILE = "Reloj-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Agenda Finanzas";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Para tomar fotos de sus recibos.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Para conectarse a su servidor en la casa.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.elperezosodigital.agendafinanzas;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.elperezosodigital.agendafinanzas;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elperezosodigital.agendafinanzas.reloj;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = NO;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 4;
 				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
-		4A1609150FB8E4C3282379DC /* Debug */ = {
+		287AC8659652E8BCB8DFF7AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2DF87DA6E60634095EF97910 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
@@ -433,7 +487,7 @@
 			};
 			name = Debug;
 		};
-		5298D22DD12B99A9AED1CB95 /* Debug */ = {
+		7E10F6593A90DBE7A884D24E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -494,89 +548,42 @@
 			};
 			name = Debug;
 		};
-		5E2AE94BADDE461C2CC94069 /* Release */ = {
+		9D8E573ED516AEA5BBC3A452 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		6A444765C5FC59F222B48F54 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Reloj-Info.plist";
+				INFOPLIST_FILE = "App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Agenda Finanzas";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Para tomar fotos de sus recibos.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Para conectarse a su servidor en la casa.";
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.elperezosodigital.agendafinanzas;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.elperezosodigital.agendafinanzas.reloj;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elperezosodigital.agendafinanzas;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
-		906D5DD930D1C9D643654DFF /* Debug */ = {
+		B9776D96B9C5605C951FBC51 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -591,7 +598,7 @@
 			};
 			name = Debug;
 		};
-		A266D6F8333980E5BCBBEE46 /* Release */ = {
+		E371B02BD9DD9BA20604D586 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -606,7 +613,7 @@
 			};
 			name = Release;
 		};
-		EE9B730B11436EF74CDFD7B3 /* Debug */ = {
+		F8D08998D17B12B3D6FBBD2B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -620,6 +627,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Agenda Finanzas";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Para tomar fotos de sus recibos.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Para conectarse a su servidor en la casa.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -642,43 +650,43 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2333A896CCD86D38EA073157 /* Build configuration list for PBXNativeTarget "Pruebas" */ = {
+		14BD9C256E4248F251FB094B /* Build configuration list for PBXNativeTarget "Pruebas" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A266D6F8333980E5BCBBEE46 /* Release */,
-				906D5DD930D1C9D643654DFF /* Debug */,
+				E371B02BD9DD9BA20604D586 /* Release */,
+				B9776D96B9C5605C951FBC51 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		48CB5D97D4A1430057A19ED0 /* Build configuration list for PBXProject "AgendaFinanzas" */ = {
+		543E73C605698F9293EACA45 /* Build configuration list for PBXNativeTarget "AgendaReloj" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				5298D22DD12B99A9AED1CB95 /* Debug */,
-				5E2AE94BADDE461C2CC94069 /* Release */,
+				1319A4B8B84311FB723885E4 /* Release */,
+				2DF87DA6E60634095EF97910 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		E7882B503FA483F46A757ED2 /* Build configuration list for PBXNativeTarget "AgendaReloj" */ = {
+		733C17A6EE214784C24228A9 /* Build configuration list for PBXProject "AgendaFinanzas" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				6A444765C5FC59F222B48F54 /* Release */,
-				4A1609150FB8E4C3282379DC /* Debug */,
+				7E10F6593A90DBE7A884D24E /* Debug */,
+				287AC8659652E8BCB8DFF7AC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F76929D1B0735AEC560BB847 /* Build configuration list for PBXNativeTarget "AgendaFinanzas" */ = {
+		CCCFD1E841AE494E938939D5 /* Build configuration list for PBXNativeTarget "AgendaFinanzas" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				252F5CB184DBA8AB5FAA0D87 /* Release */,
-				EE9B730B11436EF74CDFD7B3 /* Debug */,
+				9D8E573ED516AEA5BBC3A452 /* Release */,
+				F8D08998D17B12B3D6FBBD2B /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 398BA7F85411D59DD295F902 /* Project object */;
+	rootObject = 2F54F43474CE57BC77542703 /* Project object */;
 }
