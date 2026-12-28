@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "CDBEEF89D1851027CEDC5BDB"
+               BlueprintIdentifier = "E8A2F61955F829B2B108EB29"
                BuildableName = "AgendaReloj.app"
                BlueprintName = "AgendaReloj"
                ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CDBEEF89D1851027CEDC5BDB"
+            BlueprintIdentifier = "E8A2F61955F829B2B108EB29"
             BuildableName = "AgendaReloj.app"
             BlueprintName = "AgendaReloj"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CDBEEF89D1851027CEDC5BDB"
+            BlueprintIdentifier = "E8A2F61955F829B2B108EB29"
             BuildableName = "AgendaReloj.app"
             BlueprintName = "AgendaReloj"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CDBEEF89D1851027CEDC5BDB"
+            BlueprintIdentifier = "E8A2F61955F829B2B108EB29"
             BuildableName = "AgendaReloj.app"
             BlueprintName = "AgendaReloj"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">

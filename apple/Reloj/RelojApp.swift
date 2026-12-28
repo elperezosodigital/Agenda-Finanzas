@@ -4,7 +4,8 @@ import WatchConnectivity
 /// En la muñeca: lo de hoy y mañana, y apuntar por voz.
 @MainActor final class EstadoReloj: NSObject, ObservableObject, WCSessionDelegate {
     @Published var dias: [Dia] = []
-    @Published var hoy = "", mensaje: String?
+    @Published var hoy = ""
+    @Published var mensaje: String?
     @Published var conectado = Credencial.token != nil
     override init() { super.init(); WCSession.default.delegate = self; WCSession.default.activate() }
     func cargar() async {

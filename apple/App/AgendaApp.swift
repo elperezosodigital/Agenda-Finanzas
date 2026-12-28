@@ -66,7 +66,10 @@ import BackgroundTasks
 
 struct Entrar: View {
     @EnvironmentObject var sesion: Sesion
-    @State private var servidor = Credencial.servidor, usuario = "", clave = "", ocupado = false
+    @State private var servidor = Credencial.servidor
+    @State private var usuario = ""
+    @State private var clave = ""
+    @State private var ocupado = false
     var body: some View {
         Form {
             Section { Text("Su agenda y sus finanzas").font(.title2.bold()); Text("Escriba la dirección que muestra su servidor Windows, por ejemplo 192.168.1.20:8377.").foregroundStyle(.secondary) }
