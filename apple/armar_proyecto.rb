@@ -7,7 +7,7 @@ p = Xcodeproj::Project.new('AgendaFinanzas.xcodeproj')
 p.root_object.development_region = 'es'
 p.root_object.known_regions = %w[es Base]
 comunes = { 'SWIFT_VERSION' => '5.0', 'MARKETING_VERSION' => '0.1', 'CURRENT_PROJECT_VERSION' => '1', 'CODE_SIGN_STYLE' => 'Automatic', 'GENERATE_INFOPLIST_FILE' => 'YES',
-            'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon', 'INFOPLIST_KEY_CFBundleDisplayName' => 'Agenda Finanzas', 'DEVELOPMENT_TEAM' => '',
+            'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon', 'INFOPLIST_KEY_CFBundleDisplayName' => 'Agenda Finanzas', 'DEVELOPMENT_TEAM' => '7QSA2NAQY9',
             'PRODUCT_NAME' => '$(TARGET_NAME)', 'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES' }
 app = p.new_target(:application, 'AgendaFinanzas', :ios, '17.0', nil, :swift)
 reloj = p.new_target(:application, 'AgendaReloj', :watchos, '10.0', nil, :swift)
@@ -36,7 +36,7 @@ reloj.build_configurations.each do |c|
     'INFOPLIST_KEY_WKCompanionAppBundleIdentifier' => ID, 'TARGETED_DEVICE_FAMILY' => '4', 'SKIP_INSTALL' => 'YES', 'INFOPLIST_KEY_NSLocalNetworkUsageDescription' => 'Para conectarse a su servidor en la casa.')
 end
 pruebas.build_configurations.each do |c|
-  c.build_settings.merge!('SWIFT_VERSION' => '5.0', 'GENERATE_INFOPLIST_FILE' => 'YES', 'PRODUCT_BUNDLE_IDENTIFIER' => "#{ID}.pruebas", 'DEVELOPMENT_TEAM' => '', 'CODE_SIGN_STYLE' => 'Automatic',
+  c.build_settings.merge!('SWIFT_VERSION' => '5.0', 'GENERATE_INFOPLIST_FILE' => 'YES', 'PRODUCT_BUNDLE_IDENTIFIER' => "#{ID}.pruebas", 'DEVELOPMENT_TEAM' => '7QSA2NAQY9', 'CODE_SIGN_STYLE' => 'Automatic',
     'TEST_HOST' => '$(BUILT_PRODUCTS_DIR)/AgendaFinanzas.app/Contents/MacOS/AgendaFinanzas', 'BUNDLE_LOADER' => '$(TEST_HOST)')
 end
 pruebas.add_dependency(app)

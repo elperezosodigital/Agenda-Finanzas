@@ -12,10 +12,21 @@ struct Formulario: View {
     @EnvironmentObject var sesion: Sesion
     @Environment(\.dismiss) private var cerrar
     let hoja: Hoja
-    @State private var texto = "", detalle = "", monto = "", moneda = "", categoria = "", metodo = "Transferencia"
-    @State private var fecha = Date.now, fin = Date.now.addingTimeInterval(3600)
-    @State private var compartido = false, todoDia = false, variable = false, ocupado = false
-    @State private var repite = "unico", cuotas = "", recordar = -1
+    @State private var texto = ""
+    @State private var detalle = ""
+    @State private var monto = ""
+    @State private var moneda = ""
+    @State private var categoria = ""
+    @State private var metodo = "Transferencia"
+    @State private var fecha = Date.now
+    @State private var fin = Date.now.addingTimeInterval(3600)
+    @State private var compartido = false
+    @State private var todoDia = false
+    @State private var variable = false
+    @State private var ocupado = false
+    @State private var repite = "unico"
+    @State private var cuotas = ""
+    @State private var recordar = -1
     @State private var recibo: ReciboSubido?
     var body: some View {
         NavigationStack {
@@ -93,7 +104,9 @@ struct CampoRecibo: View {
     @Binding var recibo: ReciboSubido?
     let pendiente: Bool
     @State private var foto: PhotosPickerItem?
-    @State private var archivo = false, escaner = false, subiendo = false
+    @State private var archivo = false
+    @State private var escaner = false
+    @State private var subiendo = false
     var body: some View {
         Section("Recibo") {
             #if os(iOS)

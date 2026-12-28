@@ -26,6 +26,7 @@ struct Recordatorio: Decodable { let clave: String, cuando: String, titulo: Stri
 struct ReciboSubido: Decodable { let id: Int, nombre: String }
 struct Frase: Decodable { let texto: String }
 struct Vacio: Decodable {}
+private struct MensajeError: Decodable { let error: String }
 
 struct Falla: LocalizedError {
     let mensaje: String, estado: Int
@@ -79,8 +80,7 @@ enum Cliente {
         do { (d, r) = try await URLSession.shared.data(for: p) } catch { throw Falla(mensaje: "No hay conexión con el servidor", estado: 0) }
         let estado = (r as? HTTPURLResponse)?.statusCode ?? 0
         guard estado < 300 else {
-            struct E: Decodable { let error: String }
-            throw Falla(mensaje: (try? JSONDecoder().decode(E.self, from: d).error) ?? "Algo falló en el servidor", estado: estado)
+            throw Falla(mensaje: (try? JSONDecoder().decode(MensajeError.self, from: d).error) ?? "Algo falló en el servidor", estado: estado)
         }
         return try JSONDecoder().decode(T.self, from: d)
     }
