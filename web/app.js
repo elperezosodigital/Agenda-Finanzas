@@ -104,12 +104,12 @@ export function iniciar(api, { extra = () => '', demo = false } = {}) {
       <button class="abre" data-a="abrir-${i.clase}" data-id="${i.id}">
         <span class="cuando">${conFecha ? corta(i.fecha) : pago ? 'Pago' : i.hora ? hora(i.hora) : i.hora_fin ? `Hasta ${hora(i.hora_fin)}` : 'Todo el día'}</span>
         <span class="que"><b>${i.titulo}</b><small>${pago && i.pagado && 'Pagado'}${i.cuota && html`<span>Cuota ${i.cuota} de ${i.cuotas}</span>`}${!pago && i.dias > 1 && `Día ${i.dia} de ${i.dias}`}${i.lugar && html` <span>${i.lugar}</span>`}${i.repeticion !== 'unico' && html`<span class="ficha">${icono('repite')}${REPETIR[i.repeticion].split(' (')[0]}</span>`}${quien(i)}</small></span>
-        ${pago && html`<span class="monto">${i.variable && !i.pagado && html`<small>aprox.</small> `}${mostrarMonto(i.monto, i.moneda)}</span>`}</button>
+        ${pago && html`<span class="monto">${i.variable === 1 && !i.pagado && html`<small>aprox.</small> `}${mostrarMonto(i.monto, i.moneda)}</span>`}</button>
       ${pago && html`<button class="marca" data-a="${i.pagado ? 'despagar' : 'pagar'}" data-id="${i.id}" data-f="${i.fecha}" data-variable="${i.variable || ''}" aria-pressed="${String(i.pagado)}" aria-label="${i.pagado ? 'Quitar la marca de pagado' : 'Marcar como pagado'}: ${i.titulo}">${icono('ok')}</button>`}</li>`;
   }
-  const cifras = t => {
+  const cifras = (t, juntas) => {
     const l = Object.entries(t);
-    return (l.length ? l : [[E.yo.moneda, { ingresos: 0, gastos: 0 }]]).map(([m, x]) => html`<div class="cifras">
+    return (l.length ? l : [[E.yo.moneda, { ingresos: 0, gastos: 0 }]]).map(([m, x]) => juntas && !x.ingresos ? html`<div class="cifras"><div><span>Gastaron juntos</span><b>${mostrarMonto(x.gastos, m)}</b></div></div>` : html`<div class="cifras">
       <div><span>Entró</span><b>${mostrarMonto(x.ingresos, m)}</b></div><div><span>Salió</span><b>${mostrarMonto(x.gastos, m)}</b></div>
       <div class="queda"><span>${x.ingresos >= x.gastos ? 'Queda' : 'Faltó'}</span><b>${mostrarMonto(Math.abs(x.ingresos - x.gastos), m)}</b></div></div>`);
   };
@@ -164,7 +164,7 @@ export function iniciar(api, { extra = () => '', demo = false } = {}) {
     const d = await api.pedir('GET', `finanzas?mes=${E.mesFin}&ambito=${E.ambito}`), juntas = E.ambito === 'compartidas';
     return html`<div class="fila sep">${elegir('ambito', [['mias', 'Solo mías'], ['compartidas', 'Compartidas']], E.ambito)}${pasar(nombreMes(E.mesFin), 'mes-fin')}</div>
     ${d.por_revisar.length > 0 && html`<section class="tarjeta atraso revisar"><h2>Recibos por revisar</h2><ul class="lista">${d.por_revisar.map(r => html`<li class="item"><button class="abre" data-a="recibo" data-id="${r.id}"><span class="signo gasto">${icono('recibo')}</span><span class="que"><b>${r.nombre}</b><small>Ver recibo</small></span></button><button class="boton" data-a="completar" data-id="${r.id}">Anotar</button><button class="redondo" data-a="descartar" data-id="${r.id}" aria-label="Descartar recibo">${icono('cerrar')}</button></li>`)}</ul></section>`}
-    <section class="resumen">${cifras(d.totales)}</section>
+    <section class="resumen">${cifras(d.totales, juntas)}</section>
     <div class="dos"><section class="tarjeta"><h2>Movimientos</h2>${d.movimientos.length ? html`<ul class="lista">${d.movimientos.map(movimiento)}</ul>`
       : vacio(juntas ? (E.yo.hogar.length ? 'Nada compartido este mes.' : 'Para compartir, primero invite a su pareja.') : 'Sin movimientos este mes.', juntas && !E.yo.hogar.length ? 'ajustes' : 'nuevo-gasto', juntas && !E.yo.hogar.length ? 'Invitar' : 'Anotar un gasto')}</section>
     <aside>${d.personas.length > 0 && html`<section class="tarjeta"><h2>Quién pagó</h2>${barras(d.personas)}</section>`}
@@ -200,7 +200,7 @@ export function iniciar(api, { extra = () => '', demo = false } = {}) {
   const lista = l => l.map(x => [x, x]);
   const campoMonto = x => html`<div class="par dinero"><label>Monto<input name="monto" inputmode="decimal" required autocomplete="off" placeholder="0" value="${montoCampo(x.monto)}"></label><label>Moneda<select name="moneda">${op([['CRC', '₡ Colones'], ['USD', '$ Dólares']], x.moneda ?? E.yo.moneda)}</select></label></div>`;
   const compartir = (x, t) => !E.yo.hogar.length ? '' : x.usuario_id && x.usuario_id !== E.yo.id ? html`<p class="suave">Lo comparte ${E.yo.hogar.find(h => h.id === x.usuario_id)?.nombre}.</p>`
-    : html`<label class="llave"><input type="checkbox" name="compartido" ${x.compartido && html`checked`}><span>${t} con ${E.yo.hogar.map(h => h.nombre).join(' y ')}</span></label>`;
+    : html`<label class="llave"><input type="checkbox" name="compartido" ${x.compartido ? html`checked` : ''}><span>${t} con ${E.yo.hogar.map(h => h.nombre).join(' y ')}</span></label>`;
   const campoRecibo = x => html`<fieldset class="recibo"><legend>Recibo</legend><input type="hidden" name="recibo_id" value="${x.recibo_id ?? ''}">
     <div class="fila"><label class="boton claro">${icono('camara')}Tomar foto<input type="file" accept="image/*" capture="environment" data-recibo></label><label class="boton claro">${icono('recibo')}Subir captura o PDF<input type="file" accept="${ACEPTA}" data-recibo></label></div><p class="suave" data-estado>${x.recibo_id ? 'Ya tiene un recibo. Si sube otro, lo reemplaza.' : ''}</p></fieldset>`;
   const pieForm = (x, tabla) => html`<footer>${x.id && x.usuario_id === E.yo.id && html`<button type="button" class="enlace mal" data-a="borrar" data-t="${tabla}" data-id="${x.id}">Borrar</button>`}<button class="boton">Guardar</button></footer>`;
@@ -218,7 +218,7 @@ export function iniciar(api, { extra = () => '', demo = false } = {}) {
   function formEvento(x) {
     const ini = x.inicio ?? `${E.vista === 'agenda' ? E.dia : E.yo.hoy}T09:00`, fin = x.fin ?? sumarMinutos(ini, 60);
     abrir('eventos', x, x.id ? 'Editar evento' : 'Nuevo evento', html`<label>Título<input name="titulo" required maxlength="120" value="${x.titulo}"></label>
-      <label class="llave"><input type="checkbox" name="todo_dia" ${x.todo_dia && html`checked`}><span>Todo el día</span></label>
+      <label class="llave"><input type="checkbox" name="todo_dia" ${x.todo_dia ? html`checked` : ''}><span>Todo el día</span></label>
       <div class="par"><label>Empieza<input type="date" name="d1" required value="${ini.slice(0, 10)}"></label><label class="h">Hora<input type="time" name="h1" value="${ini.slice(11)}"></label></div>
       <div class="par"><label>Termina<input type="date" name="d2" required value="${fin.slice(0, 10)}"></label><label class="h">Hora<input type="time" name="h2" value="${fin.slice(11)}"></label></div>
       <label>Lugar<input name="lugar" maxlength="160" value="${x.lugar}"></label>
@@ -229,7 +229,7 @@ export function iniciar(api, { extra = () => '', demo = false } = {}) {
   const formPago = x => abrir('pagos', x, x.id ? 'Editar pago' : 'Nuevo pago', html`<label>Qué hay que pagar<input name="nombre" required maxlength="120" value="${x.nombre}" placeholder="Internet"></label>${campoMonto(x)}
       <div class="par"><label>${x.id ? 'Próximo vencimiento' : 'Vence'}<input type="date" name="vence" required value="${x.proximo ?? x.vence ?? (E.vista === 'agenda' ? E.dia : E.yo.hoy)}"></label><label>Se repite<select name="repeticion">${op(Object.entries(REPETIR), x.repeticion ?? 'mensual')}</select></label></div>
       <div class="par hasta"><label>Cuántas cuotas (opcional)<input type="number" inputmode="numeric" min="1" max="600" name="cuotas" value="${x.cuotas}"></label><label>O repetir hasta<input type="date" name="hasta" value="${x.hasta}"></label></div>
-      <label class="llave"><input type="checkbox" name="variable" ${x.variable && html`checked`}><span>El monto cambia cada vez (luz, agua)</span></label>
+      <label class="llave"><input type="checkbox" name="variable" ${x.variable ? html`checked` : ''}><span>El monto cambia cada vez (luz, agua)</span></label>
       <div class="par"><label>Categoría<select name="categoria">${op(lista(E.yo.categorias.gasto), x.categoria ?? 'Servicios')}</select></label><label>Recordarme<select name="recordar">${op(REC_PAGO, x.id ? x.recordar : 1)}</select></label></div>
       ${compartir(x, 'Compartir')}<p class="suave">Al marcarlo como pagado se anota solo en sus gastos.</p>`);
   const formNota = x => abrir('notas', x, x.id ? 'Editar apunte' : 'Nuevo apunte', html`<label>Apunte<textarea name="texto" rows="6" required maxlength="4000">${x.texto}</textarea></label>`);

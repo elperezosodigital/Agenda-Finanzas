@@ -99,6 +99,7 @@ dialog footer{display:flex;justify-content:flex-end;gap:16px;align-items:center;
   .barra{position:fixed;inset:auto 0 0;height:auto;z-index:6;flex-direction:row;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.barra button{flex:1;min-height:54px;padding:4px 0}
   .nuevo{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;justify-content:center}.nuevo span{display:none}.nuevo .ic{width:28px;height:28px}
   .tira{margin-inline:-16px;border-radius:0;padding:18px 12px}.tira h2{padding-left:4px}.dias{gap:4px}.dias b{font-size:21px}.dias button{padding:8px 0}
+  .monto{text-align:right}.monto small{display:block;line-height:1.1}.item.pago .cuando{width:56px}
   .tarjeta{padding:16px}.lista.tarjeta{padding:4px 14px}.cuando{width:74px;font-size:14px}.abre{gap:10px}
   .mes button{min-height:52px;align-items:center}.mes em,.mes small{display:none}.mes u{display:flex;gap:3px;text-decoration:none}.mes .p-ev{background:var(--verde)}.mes .p-pg{background:var(--cafe)}.mes u i{width:7px;height:7px}
   .anio{grid-template-columns:minmax(0,1fr)}.resumen{padding:20px}.pasar h2{min-width:0;padding:0 6px}

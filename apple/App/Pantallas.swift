@@ -121,12 +121,15 @@ struct VistaInicio: View {
 
 struct Resumen: View {
     let totales: [String: Totales]
+    var juntas = false
     var body: some View {
         if totales.isEmpty { Text("Sin movimientos.").foregroundStyle(.secondary) }
         ForEach(totales.sorted { $0.key < $1.key }, id: \.key) { m, t in
-            LabeledContent("Entró", value: Formato.monto(t.ingresos, m))
-            LabeledContent("Salió", value: Formato.monto(t.gastos, m))
-            LabeledContent(t.ingresos >= t.gastos ? "Queda" : "Faltó", value: Formato.monto(abs(t.ingresos - t.gastos), m)).bold()
+            if juntas && t.ingresos == 0 { LabeledContent("Gastaron juntos", value: Formato.monto(t.gastos, m)).bold() } else {
+                LabeledContent("Entró", value: Formato.monto(t.ingresos, m))
+                LabeledContent("Salió", value: Formato.monto(t.gastos, m))
+                LabeledContent(t.ingresos >= t.gastos ? "Queda" : "Faltó", value: Formato.monto(abs(t.ingresos - t.gastos), m)).bold()
+            }
         }
     }
 }
@@ -164,7 +167,7 @@ struct VistaFinanzas: View {
             Picker("Ver", selection: $ambito) { Text("Solo mías").tag("mias"); Text("Compartidas").tag("compartidas") }.pickerStyle(.segmented).padding(.horizontal)
             Cambiar(texto: Formato.bonita(Formato.fecha(mes), "MMMMyyyy")) { mes = Calendar.current.date(byAdding: .month, value: $0, to: mes) ?? mes }
             Cargador<Finanzas, _>(ruta: "finanzas?mes=\(Formato.fecha(mes).prefix(7))&ambito=\(ambito)") { d in
-                Section { Resumen(totales: d.totales) }
+                Section { Resumen(totales: d.totales, juntas: ambito == "compartidas") }
                 if !d.personas.isEmpty { Section("Quién pagó") { grupos(d.personas) } }
                 if !d.categorias.isEmpty { Section("En qué se fue") { grupos(d.categorias) } }
                 Section("Movimientos") {
