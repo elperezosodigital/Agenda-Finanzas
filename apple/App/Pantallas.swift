@@ -76,7 +76,7 @@ struct Renglon: View {
         .swipeActions {
             let repite = item.repeticion != "unico"
             if item.mio { Borrar(ruta: "\(item.esPago ? "pagos" : "eventos")/\(item.numero)", titulo: repite ? "Borrar todos" : "Borrar") }
-            if item.mio && repite && !item.esPago { Borrar(ruta: "eventos/\(item.numero)?fecha=\(item.ocurrencia ?? item.fecha)", titulo: "Solo este").tint(.cafe) }
+            if item.mio && repite && !item.esPago { Borrar(ruta: "eventos/\(item.numero)?fecha=\(item.ocurrencia ?? item.fecha)", titulo: "Solo este", color: .cafe) }
             if item.pendiente && repite { Button("Saltar") { Task { _ = await sesion.cambio { let _: Vacio = try await Cliente.pedir("POST", "pagos/\(item.numero)/saltar", ["fecha": item.fecha]) } } }.tint(.cafe) }
         }
         .alert("¿Cuánto pagó esta vez?", isPresented: $preguntar) {
@@ -180,7 +180,9 @@ struct Borrar: View {
     @EnvironmentObject var sesion: Sesion
     let ruta: String
     var titulo = "Borrar"
-    var body: some View { Button(titulo, role: .destructive) { Task { _ = await sesion.cambio { let _: Vacio = try await Cliente.pedir("DELETE", ruta) } } } }
+    var color = Color.red
+    // Sin role: .destructive: iOS quitaría la fila antes que la lista se recargue, y la app se cierra.
+    var body: some View { Button(titulo) { Task { _ = await sesion.cambio { let _: Vacio = try await Cliente.pedir("DELETE", ruta) } } }.tint(color) }
 }
 
 struct VistaFinanzas: View {
