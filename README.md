@@ -40,7 +40,8 @@ Para actualizar, repita los pasos con el ZIP nuevo; los datos no se tocan. Para 
 
 ## Seguridad
 
-- Dentro de la casa la conexión es `http`, sin cifrar. **No abra el puerto en el router.** Para usarlo fuera de la casa hace falta una red privada con HTTPS, como Tailscale, o un túnel; queda pendiente decidirlo.
+- Dentro de la casa la conexión es `http`, sin cifrar. **No abra el puerto en el router.** Para usarlo fuera de la casa, cree en Cloudflare un túnel que apunte a `http://localhost:8377` y ejecute `windows\Tunel.ps1` como administrador: la conexión va cifrada y no se abre nada en el router.
+- Por el túnel nadie puede crear el primer usuario; los demás necesitan un código de invitación. Quien falla la clave 8 veces espera 15 minutos.
 - Las claves se guardan cifradas con scrypt y los recibos solo los abre quien tiene permiso.
 - La base de datos se respalda cada día en `ProgramData\AgendaFinanzas\datos\respaldos` (14 días). Está en el mismo disco y **no incluye los recibos**: copie de vez en cuando toda la carpeta `datos` a otro lugar.
 

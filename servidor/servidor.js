@@ -12,6 +12,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const MAX_JSON = 100_000, MAX_RECIBO = 20 * 1024 * 1024, SESION_DIAS = 90;
 const derivar = promisify(scrypt);
 const huella = t => createHash('sha256').update(t).digest('hex');
+const VERSION = JSON.parse(fs.readFileSync(path.join(AQUI, 'package.json'), 'utf8')).version;
 const falla = (m, e = 400) => { throw new ErrorApp(m, e); };
 
 async function cifrarClave(clave) {
@@ -64,7 +65,16 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
     return { ...s, porCookie: !portador, yo: bd.uno('usuarios', { id: s.usuario_id }) };
   }
 
-  // Freno a quien prueba claves: 8 fallos por usuario o 30 por dirección cada 15 minutos.
+  // Detrás del túnel todo llega desde este mismo equipo; la dirección real la pone Cloudflare en una cabecera
+  // que solo se cree si la conexión es local, para que nadie la invente desde la red.
+  function origen(pide) {
+    const directa = pide.socket.remoteAddress ?? '', local = /^(::1|(::ffff:)?127\.)/.test(directa);
+    const porTunel = local && pide.headers['cf-connecting-ip'];
+    return { ip: porTunel || directa, publico: Boolean(porTunel) };
+  }
+
+  // Freno a quien prueba claves, cada 15 minutos: 8 fallos por usuario desde una dirección, 30 por dirección
+  // y 100 por usuario entre todas. El primero es por dirección para que un extraño no pueda dejar afuera al dueño.
   const fallos = new Map();
   const recientes = k => { const l = (fallos.get(k) ?? []).filter(t => reloj() - t < 9e5); l.length ? fallos.set(k, l) : fallos.delete(k); return l; };
   const frenar = (k, max) => { if (recientes(k).length >= max) falla('Demasiados intentos. Espere 15 minutos.', 429); };
@@ -109,15 +119,17 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
   }
 
   const relleno = cifrarClave(randomBytes(12).toString('hex')); // para tardar lo mismo si el usuario no existe
-  async function publica(metodo, ruta, c, ip) {
-    if (metodo === 'GET' && ruta === 'estado') return { nombre: 'Agenda Finanzas', nuevo: !bd.uno('usuarios', {}) };
+  async function publica(metodo, ruta, c, { ip, publico }) {
+    if (metodo === 'GET' && ruta === 'estado') return { nombre: 'Agenda Finanzas', version: VERSION, nuevo: !bd.uno('usuarios', {}) };
+    if (publico && ruta === 'registro' && !bd.uno('usuarios', {})) falla('El primer usuario se crea desde la red de la casa, no desde internet', 403);
     if (metodo === 'POST' && ruta === 'registro') return { entrar: await registrar(c, ip) };
     if (metodo === 'POST' && ruta === 'entrar') {
       const usuario = String(c.usuario ?? '').trim().toLowerCase().slice(0, 40);
-      frenar(`u:${usuario}`, 8); frenar(`ip:${ip}`, 30);
+      const claves = [`u:${usuario}|${ip}`, `ip:${ip}`, `u:${usuario}`];
+      [8, 30, 100].forEach((max, n) => frenar(claves[n], max));
       const u = bd.uno('usuarios', { usuario });
       const bien = await claveCorrecta(String(c.clave ?? '').slice(0, 200), u?.clave ?? await relleno);
-      if (!u || !bien) { anotarFallo(`u:${usuario}`, `ip:${ip}`); falla('Usuario o clave incorrectos', 401); }
+      if (!u || !bien) { anotarFallo(...claves); falla('Usuario o clave incorrectos', 401); }
       return { entrar: u.id };
     }
   }
@@ -177,7 +189,7 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
   const json = (resp, estado, o, extra = {}) => resp.writeHead(estado, { ...CABECERAS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra }).end(JSON.stringify(o));
 
   async function api(pide, resp, url) {
-    const ruta = url.pathname.slice(5), metodo = pide.method, ip = pide.socket.remoteAddress;
+    const ruta = url.pathname.slice(5), metodo = pide.method, de = origen(pide), ip = de.ip;
     const cambia = metodo !== 'GET';
     // Otra página web no puede mandar cambios en nombre de quien tiene la sesión abierta.
     if (cambia && pide.headers.origin && URL.parse(pide.headers.origin)?.host !== pide.headers.host) falla('Origen no permitido', 403);
@@ -198,7 +210,7 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
       }
     }
     const segura = pide.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
-    const p = await publica(metodo, ruta, c, ip);
+    const p = await publica(metodo, ruta, c, de);
     if (p?.entrar) {
       const esApp = pide.headers['x-cliente'] === 'app';
       const token = abrirSesion(p.entrar, c.dispositivo || (esApp ? 'App' : 'Navegador'));
@@ -227,6 +239,7 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
   }
 
   const servidor = http.createServer(async (pide, resp) => {
+    if (pide.headers['x-forwarded-proto'] === 'https') resp.setHeader('Strict-Transport-Security', 'max-age=31536000');
     try {
       const url = new URL(pide.url, 'http://local');
       if (url.pathname.startsWith('/api/')) await api(pide, resp, url);
@@ -258,7 +271,8 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
     }
   }
   const cuidar = f => () => { try { f(); } catch (e) { console.error(new Date().toISOString(), e); } };
-  const relojes = [setInterval(cuidar(nucleo.generarAvisos), 20_000), setInterval(cuidar(respaldar), 36e5), setInterval(cuidar(limpiarRecibos), 36e5)];
+  const olvidarFallos = () => { for (const k of [...fallos.keys()]) recientes(k); };
+  const relojes = [setInterval(olvidarFallos, 9e5), setInterval(cuidar(nucleo.generarAvisos), 20_000), setInterval(cuidar(respaldar), 36e5), setInterval(cuidar(limpiarRecibos), 36e5)];
   cuidar(respaldar)();
   servidor.on('close', () => { relojes.forEach(clearInterval); bd.cerrar(); });
   return { servidor, nucleo };

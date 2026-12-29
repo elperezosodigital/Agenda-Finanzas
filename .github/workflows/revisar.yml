@@ -24,6 +24,10 @@ jobs:
           .\windows\Instalar.ps1 -SinPreguntas
           $e = Invoke-RestMethod http://localhost:8377/api/estado
           if (-not $e.nuevo) { throw 'El servidor no respondió como nuevo' }
+          .\windows\Instalar.ps1 -SinPreguntas
+          $v = (Get-Content servidor\package.json -Raw | ConvertFrom-Json).version
+          if ((Invoke-RestMethod http://localhost:8377/api/estado).version -ne $v) { throw 'Actualizar no dejó la versión nueva' }
+          if (@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*AgendaFinanzas\servidor*' }).Count -ne 1) { throw 'Debe quedar un solo servidor' }
           .\windows\Desinstalar.ps1
           if (-not (Test-Path "$env:ProgramData\AgendaFinanzas\datos\agenda.db")) { throw 'Desinstalar no debe borrar los datos' }
   apple:

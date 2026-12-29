@@ -28,6 +28,8 @@ try {
     if (-not $node) { throw 'No se pudo instalar Node.js. Descárguelo de https://nodejs.org y vuelva a ejecutar este archivo.' }
   }
   if (Get-ScheduledTask -TaskName $tarea -ErrorAction SilentlyContinue) { Stop-ScheduledTask -TaskName $tarea; Start-Sleep 2 }
+  # Por si quedó encendida la versión anterior de este programa (solo la de esta carpeta).
+  Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains("$programa\servidor\servidor.js") } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 
   $origen = Split-Path $PSScriptRoot -Parent
   New-Item -ItemType Directory -Force $programa, "$base\datos" | Out-Null

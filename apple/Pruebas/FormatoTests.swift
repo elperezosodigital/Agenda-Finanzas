@@ -10,6 +10,9 @@ final class FormatoTests: XCTestCase {
     func testDireccion() {
         XCTAssertEqual(Cliente.direccion(" 192.168.1.20:8377/ "), "http://192.168.1.20:8377")
         XCTAssertEqual(Cliente.direccion("https://agenda.ejemplo"), "https://agenda.ejemplo")
+        XCTAssertEqual(Cliente.direccion("agenda.ejemplo.com"), "https://agenda.ejemplo.com")
+        XCTAssertEqual(Cliente.direccion("server-perezoso:8377"), "http://server-perezoso:8377")
+        XCTAssertEqual(Cliente.direccion("192.168.1.20"), "http://192.168.1.20")
     }
     /// Con un servidor de prueba encendido (variables PRUEBA_*), confirma que la app entiende sus respuestas.
     func testServidorReal() async throws {

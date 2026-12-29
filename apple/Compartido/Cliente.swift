@@ -61,7 +61,10 @@ enum Cliente {
     static func direccion(_ escrita: String) -> String {
         var t = escrita.trimmingCharacters(in: .whitespacesAndNewlines)
         while t.hasSuffix("/") { t.removeLast() }
-        return t.isEmpty || t.contains("://") ? t : "http://\(t)"
+        if t.isEmpty || t.contains("://") { return t }
+        // Una dirección de internet va cifrada; un nombre o número de la casa, con su puerto, no.
+        let publica = t.contains(".") && !t.contains(":") && !t.hasSuffix(".local") && t.last?.isLetter == true
+        return (publica ? "https://" : "http://") + t
     }
     static func pedir<T: Decodable>(_ metodo: String, _ ruta: String, _ cuerpo: [String: Any]? = nil, como tipo: T.Type = T.self) async throws -> T {
         try await mandar(metodo, ruta, datos: cuerpo.map { try JSONSerialization.data(withJSONObject: $0) }, cabeceras: cuerpo == nil ? [:] : ["Content-Type": "application/json"])

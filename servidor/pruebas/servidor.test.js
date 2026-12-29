@@ -30,6 +30,7 @@ const gasto = (x = {}) => ({ tipo: 'gasto', monto: 500000, moneda: 'CRC', fecha:
 
 test('cuentas: la primera es libre, las demás piden código', async () => {
   assert.equal((await nadie('GET', 'estado')).nuevo, true);
+  assert.equal((await nadie('POST', 'registro', { usuario: 'intruso', nombre: 'X', clave: 'clave-larga-0' }, { 'CF-Connecting-IP': '203.0.113.9' })).estado, 403, 'nadie crea la primera cuenta desde internet');
   assert.equal((await nadie('POST', 'registro', { usuario: 'ana', nombre: 'Ana', clave: 'corta' })).estado, 400);
   ana = cliente((await nadie('POST', 'registro', { usuario: 'Ana', nombre: 'Ana', clave: 'clave-larga-1', zona })).token);
   assert.equal((await nadie('POST', 'registro', { usuario: 'beto', nombre: 'Beto', clave: 'clave-larga-2' })).estado, 400);
@@ -159,6 +160,15 @@ test('defensas', async () => {
   assert.equal((await nadie('POST', 'entrar', { usuario: 'caro', clave: 'clave-larga-3' })).estado, 429);
   const r = await fetch(`${base}/api/entrar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: 'beto', clave: 'clave-larga-2' }) });
   assert.match(r.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
+});
+
+test('por el túnel: cada dirección tiene su propio freno y el dueño no queda afuera', async () => {
+  const desde = (ip, clave) => nadie('POST', 'entrar', { usuario: 'ana', clave }, { 'CF-Connecting-IP': ip, 'X-Forwarded-Proto': 'https' });
+  for (let n = 0; n < 8; n++) assert.equal((await desde('203.0.113.9', 'mala')).estado, 401);
+  assert.equal((await desde('203.0.113.9', 'clave-larga-1')).estado, 429);
+  const dueno = await desde('198.51.100.7', 'clave-larga-1');
+  assert.equal(dueno.estado, 200);
+  assert.match(dueno.cab.get('strict-transport-security'), /max-age/);
 });
 
 test('salir del hogar corta lo compartido', async () => {
