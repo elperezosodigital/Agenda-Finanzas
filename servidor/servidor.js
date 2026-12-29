@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { almacenSqlite } from './almacen-sqlite.js';
 import { ErrorApp, crearNucleo } from './comun/nucleo.js';
-import { esZona } from './comun/fechas.js';
+import { ahoraEn, esZona } from './comun/fechas.js';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const MAX_JSON = 100_000, MAX_RECIBO = 20 * 1024 * 1024, SESION_DIAS = 90;
@@ -43,7 +43,15 @@ const CABECERAS = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
 };
 
-export function crearServidor({ datos, reloj = () => new Date() }) {
+// Tipo de cambio de venta del dólar que publica Hacienda. Si no responde, se usa el último guardado o el que cada quien escriba.
+async function cambioDeHacienda() {
+  const r = await fetch('https://api.hacienda.go.cr/indicadores/tc/dolar', { signal: AbortSignal.timeout(10_000) });
+  const valor = Math.round((await r.json())?.venta?.valor * 100);
+  if (!r.ok || !(valor > 10_000 && valor < 200_000)) throw new Error('Hacienda no dio un tipo de cambio válido');
+  return valor;
+}
+
+export function crearServidor({ datos, reloj = () => new Date(), consultarCambio = null }) {
   const recibos = path.join(datos, 'recibos');
   fs.mkdirSync(recibos, { recursive: true });
   const bd = almacenSqlite(path.join(datos, 'agenda.db'));
@@ -271,8 +279,15 @@ export function crearServidor({ datos, reloj = () => new Date() }) {
     }
   }
   const cuidar = f => () => { try { f(); } catch (e) { console.error(new Date().toISOString(), e); } };
+  let cambioDel = null;
+  async function actualizarCambio() {
+    const hoy = ahoraEn('America/Costa_Rica', reloj()).slice(0, 10);
+    if (!consultarCambio || cambioDel === hoy) return;
+    try { const v = await consultarCambio(); if (servidor.listening) { nucleo.guardarCambio(hoy, v); cambioDel = hoy; } } catch (e) { console.error(new Date().toISOString(), 'Tipo de cambio:', e.message); }
+  }
+  servidor.on('listening', actualizarCambio);
   const olvidarFallos = () => { for (const k of [...fallos.keys()]) recientes(k); };
-  const relojes = [setInterval(olvidarFallos, 9e5), setInterval(cuidar(nucleo.generarAvisos), 20_000), setInterval(cuidar(respaldar), 36e5), setInterval(cuidar(limpiarRecibos), 36e5)];
+  const relojes = [setInterval(olvidarFallos, 9e5), setInterval(cuidar(nucleo.generarAvisos), 20_000), setInterval(cuidar(respaldar), 36e5), setInterval(actualizarCambio, 36e5), setInterval(cuidar(limpiarRecibos), 36e5)];
   cuidar(respaldar)();
   servidor.on('close', () => { relojes.forEach(clearInterval); bd.cerrar(); });
   return { servidor, nucleo };
@@ -282,5 +297,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const puerto = Number(process.env.PUERTO ?? 8377);
   const datos = path.resolve(process.env.DATOS ?? path.join(AQUI, '..', 'datos'));
   // Sin DIRECCION escucha en IPv4 e IPv6: Windows prueba primero localhost por IPv6.
-  crearServidor({ datos }).servidor.listen(puerto, process.env.DIRECCION, () => console.log(`Agenda Finanzas lista en http://localhost:${puerto}\nDatos en ${datos}`));
+  crearServidor({ datos, consultarCambio: cambioDeHacienda }).servidor.listen(puerto, process.env.DIRECCION, () => console.log(`Agenda Finanzas lista en http://localhost:${puerto}\nDatos en ${datos}`));
 }

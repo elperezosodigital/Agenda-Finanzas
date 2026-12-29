@@ -6,24 +6,30 @@ struct Item: Decodable, Identifiable, Hashable {
     let numero: Int, compartido: Int, mio: Bool
     let hora: String?, lugar: String?, moneda: String?
     let monto: Int?, variable: Int?, cuota: Int?, cuotas: Int?
-    let pagado: Bool?
-    enum CodingKeys: String, CodingKey { case clase, fecha, titulo, repeticion, de, numero = "id", compartido, mio, hora, lugar, moneda, monto, variable, cuota, cuotas, pagado }
+    let pagado: Bool?, saltado: Bool?, vencido: Bool?, reservado: Bool?
+    let color: String?, para: String?, ocurrencia: String?
+    enum CodingKeys: String, CodingKey { case clase, fecha, titulo, repeticion, de, numero = "id", compartido, mio, hora, lugar, moneda, monto, variable, cuota, cuotas, pagado, saltado, vencido, reservado, color, para, ocurrencia }
     var id: String { "\(clase)-\(numero)-\(fecha)" }
     var esPago: Bool { clase == "pago" }
+    var pendiente: Bool { esPago && pagado != true && saltado != true }
 }
 struct Totales: Decodable { let ingresos: Int, gastos: Int }
+struct EnUna: Decodable { let moneda: String, ingresos: Int, gastos: Int }
+struct Sugerido: Decodable, Hashable { let comercio: String?, fecha: String?, monto: Int?, moneda: String?, dudoso: Bool, categoria: String? }
+struct PorRevisar: Decodable, Identifiable, Hashable { let id: Int, nombre: String, sugerido: Sugerido? }
 struct Nota: Decodable, Identifiable { let id: Int, texto: String, hecha: Int, origen: String }
 struct Dia: Decodable, Identifiable { let fecha: String, items: [Item]; var id: String { fecha } }
-struct Inicio: Decodable { let hoy: String, atrasados: [Item], por_revisar: Int, por_pagar: [String: Int], dias: [Dia], mes: [String: Totales], notas: [Nota] }
-struct Persona: Decodable { let id: Int, nombre: String }
-struct Yo: Decodable { let id: Int, nombre: String, moneda: String, zona: String, hoy: String, hogar: [Persona], categorias: [String: [String]], metodos: [String] }
+struct Inicio: Decodable { let hoy: String, atrasados: [Item], por_revisar: Int, por_pagar: [String: Int], por_pagar_mes: [String: Int]?, mes_en_una: EnUna?, dias: [Dia], mes: [String: Totales], notas: [Nota] }
+struct Persona: Decodable { let id: Int, nombre: String, privacidad: String? }
+struct Yo: Decodable { let id: Int, nombre: String, moneda: String, zona: String, hoy: String, hogar: [Persona], categorias: [String: [String]], metodos: [String], privacidad: String?, tipo_cambio: Int?, cambio_hoy: Int?, negocio_en_casa: Bool? }
 struct Movimiento: Decodable, Identifiable { let id: Int, tipo: String, monto: Int, moneda: String, fecha: String, categoria: String, detalle: String, compartido: Int, recibo_id: Int?, de: String, mio: Bool }
 struct Grupo: Decodable { let nombre: String, moneda: String, monto: Int }
-struct Finanzas: Decodable { let totales: [String: Totales], categorias: [Grupo], personas: [Grupo], movimientos: [Movimiento] }
+struct Finanzas: Decodable { let totales: [String: Totales], categorias: [Grupo], personas: [Grupo], movimientos: [Movimiento], en_una: EnUna?, por_revisar: [PorRevisar]?, solo_totales: Bool?, negocio_sumado: Bool? }
 struct Entrada: Decodable, Identifiable { let id: Int, monto: Int, moneda: String, fecha: String, cliente: String, detalle: String, metodo: String }
-struct Negocio: Decodable { let meses: [String: [Int]], ingresos: [Entrada] }
+struct Negocio: Decodable { let meses: [String: [Int]], ingresos: [Entrada], en_una: EnUna? }
 struct Recordatorio: Decodable { let clave: String, cuando: String, titulo: String, texto: String }
 struct ReciboSubido: Decodable { let id: Int, nombre: String }
+struct Aviso: Decodable { let id: Int, clave: String, titulo: String, texto: String }
 struct Frase: Decodable { let texto: String }
 struct Vacio: Decodable {}
 private struct MensajeError: Decodable { let error: String }
@@ -72,7 +78,11 @@ enum Cliente {
     static func subir(_ datos: Data, nombre: String, pendiente: Bool) async throws -> ReciboSubido {
         try await mandar("POST", "recibos", datos: datos, cabeceras: ["X-Nombre": nombre.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "recibo", "X-Pendiente": pendiente ? "1" : "0"])
     }
+    static func bajar(_ ruta: String) async throws -> Data { try await crudo("GET", ruta, datos: nil, cabeceras: [:]) }
     private static func mandar<T: Decodable>(_ metodo: String, _ ruta: String, datos: Data?, cabeceras: [String: String]) async throws -> T {
+        try JSONDecoder().decode(T.self, from: await crudo(metodo, ruta, datos: datos, cabeceras: cabeceras))
+    }
+    private static func crudo(_ metodo: String, _ ruta: String, datos: Data?, cabeceras: [String: String]) async throws -> Data {
         guard let url = URL(string: "\(Credencial.servidor)/api/\(ruta)"), url.host != nil else { throw Falla(mensaje: "Escriba la dirección del servidor", estado: 0) }
         var p = URLRequest(url: url, timeoutInterval: 20)
         p.httpMethod = metodo; p.httpBody = datos; p.httpShouldHandleCookies = false
@@ -85,6 +95,6 @@ enum Cliente {
         guard estado < 300 else {
             throw Falla(mensaje: (try? JSONDecoder().decode(MensajeError.self, from: d).error) ?? "Algo falló en el servidor", estado: estado)
         }
-        return try JSONDecoder().decode(T.self, from: d)
+        return d
     }
 }

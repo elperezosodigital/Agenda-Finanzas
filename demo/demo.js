@@ -46,9 +46,20 @@ entradas.slice(0, +mes.slice(5)).forEach((k, n) => {
 for (const t of ['Comprar café y filtros', 'Preguntar el precio de las llantas']) poner(diego, 'notas', { texto: t });
 poner(diego, 'siri/nota', { texto: 'Llamar al electricista el lunes' });
 poner(ana, 'notas', { texto: 'Lista para la playa: bloqueador, sombrilla' });
+// Ana deja ver sus totales, y un rato lo marca solo como ocupado.
+nucleo.guardarCambio(`${mes.slice(0, 4)}-01-01`, 50500);
+nucleo.atender('PATCH', 'yo', bd.uno('usuarios', { id: ana }), { privacidad: 'totales' });
+evento(ana, 'Comprar el regalo de Diego', 4, '16:00', 60, { ocupado: true });
+mov(diego, 'gasto', 24.99, 'Suscripciones', 'Programa de diseño', 4, { moneda: 'USD', monto: 2499 });
 nucleo.generarAvisos();
 
 const archivos = new Map();
+{
+  const lineas = ['SODA LA ESQUINA', `Fecha: ${hoy.slice(8)}/${hoy.slice(5, 7)}/${hoy.slice(0, 4)}`, 'Casado x 2', 'Subtotal ₡8 000', 'IVA 13% ₡1 040', 'TOTAL ₡9 040'];
+  const id = bd.insertar('recibos', { usuario_id: diego, nombre: 'recibo.png', tipo: 'image/svg+xml', tamano: 0, archivo: '', pendiente: 1, creado: nucleo.sello() });
+  poner(diego, `recibos/${id}/texto`, { texto: lineas.join('\n') });
+  archivos.set(id, { tipo: 'image/svg+xml', url: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330"><rect width="360" height="330" fill="#fff"/><g font-family="monospace" font-size="19" fill="#222">${lineas.map((t, n) => `<text x="30" y="${50 + n * 48}">${t}</text>`).join('')}</g></svg>`)}` });
+}
 const api = {
   async pedir(metodo, ruta, cuerpo) {
     const u = new URL(ruta, 'http://demo/'), yo = bd.uno('usuarios', { id: actual });

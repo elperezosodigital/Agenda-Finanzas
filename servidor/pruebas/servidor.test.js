@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { almacenSqlite } from '../almacen-sqlite.js';
 import { crearServidor } from '../servidor.js';
 
 let base, servidor, nucleo, momento = new Date('2027-01-10T18:00:00Z'); // 12:00 en Costa Rica
@@ -106,7 +108,7 @@ test('recordatorios: llegan una vez, a cada quien lo suyo', async () => {
   assert.equal(a.filter(x => x.titulo === 'Cita').length, 1);
   assert.match(a.find(x => x.titulo === 'Cita').texto, /Hoy a las 3:00 p\. m\./);
   assert.match(a.find(x => x.titulo === 'Pago: Internet').texto, /vence mañana/);
-  assert.deepEqual((await beto('GET', 'avisos')).avisos.map(x => x.titulo).sort(), ['Cita', 'Pago: Internet']);
+  assert.deepEqual((await beto('GET', 'avisos')).avisos.map(x => x.titulo).sort(), ['Ana agregó: Cita', 'Ana agregó: Internet', 'Cita', 'Pago: Internet']);
   assert.equal((await caro('GET', 'avisos')).avisos.length, 0);
 });
 
@@ -138,6 +140,92 @@ test('cuotas, monto variable y recibos por revisar', async () => {
   assert.equal((await ana('DELETE', `recibos/${r.id}`)).estado, 404);
   await caro('POST', 'movimientos', gasto({ recibo_id: r.id }));
   assert.equal((await caro('GET', 'inicio')).por_revisar, 0);
+});
+
+test('saltar un pago: no se cobra, no avisa y la cuota se corre al final', async () => {
+  const p = await caro('POST', 'pagos', { nombre: 'Curso', monto: 100, moneda: 'CRC', vence: '2027-01-12', repeticion: 'mensual', cuotas: 3, categoria: 'Otros' });
+  assert.equal((await caro('POST', `pagos/${p.id}/saltar`, { fecha: '2027-02-12' })).estado, 200);
+  const curso = async () => (await caro('GET', 'agenda?desde=2027-01-01&hasta=2027-12-31')).items.filter(i => i.titulo === 'Curso').map(i => [i.fecha, i.cuota, i.saltado]);
+  assert.deepEqual(await curso(), [['2027-01-12', 1, false], ['2027-02-12', null, true], ['2027-03-12', 2, false], ['2027-04-12', 3, false]]);
+  assert.equal((await caro('POST', `pagos/${p.id}/pagar`, { fecha: '2027-02-12' })).estado, 409);
+  assert.equal((await caro('DELETE', `pagos/${p.id}/pagar?fecha=2027-02-12`)).estado, 200);
+  assert.equal((await curso()).length, 3);
+  await caro('DELETE', `pagos/${p.id}`);
+});
+
+test('eventos: quitar uno solo, para quién, ocupado y aviso a la pareja', async () => {
+  const yo = await ana('GET', 'yo'), e = await ana('POST', 'eventos', { titulo: 'Clase', inicio: '2027-03-01T10:00', fin: '2027-03-01T11:00', repeticion: 'semanal', compartido: true, para: yo.hogar[0].id, recordar: 60, recordar2: 1440, avisar: 'otro' });
+  const de = async (q, d = '2027-03-01', h = '2027-03-15') => (await q('GET', `agenda?desde=${d}&hasta=${h}`)).items.filter(i => i.clase === 'evento');
+  assert.equal((await ana('DELETE', `eventos/${e.id}?fecha=2027-03-09`)).estado, 400);
+  assert.equal((await ana('DELETE', `eventos/${e.id}?fecha=2027-03-08`)).estado, 200);
+  assert.deepEqual((await de(beto)).map(i => [i.fecha, i.para, i.color]), [['2027-03-01', 'Beto', 'b'], ['2027-03-15', 'Beto', 'b']]);
+  assert.equal((await ana('POST', 'eventos', { titulo: 'X', inicio: '2027-03-01T10:00', fin: '2027-03-01T11:00', repeticion: 'unico', para: 999 })).estado, 400);
+  await ana('PATCH', `eventos/${e.id}`, { lugar: 'Centro' });
+  const av = (await beto('GET', 'avisos')).avisos;
+  assert.deepEqual(av.slice(0, 3).map(a => [a.titulo, a.ref]), [['Ana cambió: Clase', e.id], ['Ana quitó: Clase', e.id], ['Ana agregó: Clase', e.id]]);
+  assert.match(av[0].texto, /Cambió el lugar\. Es el 1\/3 a las 10:00/);
+  assert.equal((await ana('GET', 'avisos')).avisos.some(a => /Clase/.test(a.titulo)), false);
+  const antes = momento; momento = new Date('2027-02-28T17:00:00Z');
+  const rec = async q => (await q('GET', 'recordatorios')).recordatorios.filter(r => r.titulo === 'Clase' && r.cuando < '2027-03-02').map(r => r.cuando);
+  assert.deepEqual([await rec(ana), await rec(beto)], [[], ['2027-03-01T09:00']], 'solo avisa al otro; el de un día antes ya pasó');
+  momento = antes;
+  const s = await ana('POST', 'eventos', { titulo: 'Sorpresa', lugar: 'Joyería', inicio: '2027-03-02T10:00', fin: '2027-03-02T11:00', repeticion: 'unico', ocupado: true, recordar: 30 });
+  const visto = (await de(beto, '2027-03-02', '2027-03-02'))[0];
+  assert.deepEqual([visto.titulo, visto.lugar, visto.recordar, visto.reservado], ['Ana: ocupado', '', null, true]);
+  assert.equal((await beto('GET', `eventos/${s.id}`)).estado, 404);
+  assert.equal((await caro('GET', 'agenda?desde=2027-03-02&hasta=2027-03-02')).items.length, 0);
+  await ana('DELETE', `eventos/${e.id}`); await ana('DELETE', `eventos/${s.id}`);
+});
+
+test('privacidad: la pareja ve nada, solo totales o todo', async () => {
+  const ver = () => beto('GET', 'finanzas?mes=2027-01&ambito=pareja');
+  assert.equal((await ver()).estado, 403);
+  await ana('PATCH', 'yo', { privacidad: 'totales' });
+  let v = await ver();
+  assert.equal(v.solo_totales, true); assert.ok(v.totales.CRC.gastos > 0); assert.deepEqual([v.movimientos, v.categorias, v.por_revisar], [[], [], []]);
+  await ana('PATCH', 'yo', { privacidad: 'todo' });
+  v = await ver();
+  assert.ok(v.movimientos.length > 0); assert.ok(v.movimientos.every(m => m.de === 'Ana' && !m.compartido && m.recibo_id === null));
+  assert.equal((await beto('GET', `movimientos/${v.movimientos[0].id}`)).estado, 404, 'ver la lista no da permiso de editar');
+  assert.equal((await caro('GET', 'finanzas?mes=2027-01&ambito=pareja')).estado, 403);
+  assert.equal((await ana('PATCH', 'yo', { privacidad: 'x' })).estado, 400);
+  await ana('PATCH', 'yo', { privacidad: 'nada' });
+  assert.equal((await ver()).estado, 403);
+});
+
+test('colones y dólares: el cambio queda guardado con cada movimiento', async () => {
+  const mes = () => caro('GET', 'finanzas?mes=2027-02&ambito=mias'), en = { fecha: '2027-02-01', moneda: 'USD', monto: 1000 };
+  await caro('POST', 'movimientos', gasto(en));
+  assert.equal((await mes()).en_una, null, 'sin tipo de cambio no se inventa el total');
+  nucleo.guardarCambio('2027-01-10', 50000);
+  assert.equal((await mes()).en_una.gastos, 500000);
+  await caro('POST', 'movimientos', gasto(en));
+  nucleo.guardarCambio('2027-01-10', 60000);
+  assert.equal((await mes()).en_una.gastos, 600000 + 500000, 'lo ya anotado no cambia de valor');
+  await caro('PATCH', 'yo', { negocio_en_casa: true });
+  await caro('POST', 'negocio', { monto: 700, moneda: 'CRC', fecha: '2027-02-03', metodo: 'Efectivo' });
+  assert.equal((await mes()).totales.CRC.ingresos, 700);
+  await caro('PATCH', 'yo', { negocio_en_casa: false, tipo_cambio: 51000 });
+  assert.equal((await mes()).totales.CRC, undefined);
+  assert.equal((await caro('GET', 'yo')).cambio_hoy, 51000);
+});
+
+test('recibo leído: propone, recuerda la categoría y solo al dueño', async () => {
+  const r = await caro('POST', 'recibos', new Uint8Array(Buffer.from('%PDF-1.7 x')), { 'X-Pendiente': '1' });
+  await caro('POST', 'movimientos', gasto({ detalle: 'Soda Tapia', categoria: 'Diversión' }));
+  const { sugerido } = await caro('POST', `recibos/${r.id}/texto`, { texto: 'SODA TAPIA\nFecha: 09/01/2027\nTotal ₡12.500' });
+  assert.deepEqual(sugerido, { comercio: 'SODA TAPIA', fecha: '2027-01-09', monto: 1250000, moneda: 'CRC', dudoso: false, categoria: 'Diversión' });
+  assert.deepEqual((await caro('GET', 'finanzas?mes=2027-01&ambito=mias')).por_revisar[0].sugerido, sugerido);
+  assert.equal((await ana('POST', `recibos/${r.id}/texto`, { texto: 'x' })).estado, 404);
+});
+
+test('una base de la versión anterior se abre y recibe los campos nuevos', () => {
+  const archivo = path.join(datos, 'vieja.db'), v = new DatabaseSync(archivo);
+  v.exec("CREATE TABLE pagos_hechos (id INTEGER PRIMARY KEY AUTOINCREMENT, pago_id INTEGER, fecha TEXT, movimiento_id INTEGER) STRICT; INSERT INTO pagos_hechos (pago_id, fecha, movimiento_id) VALUES (1, '2027-01-01', 5)");
+  v.close();
+  const bd = almacenSqlite(archivo);
+  assert.deepEqual(bd.uno('pagos_hechos', { pago_id: 1 }), { id: 1, pago_id: 1, fecha: '2027-01-01', movimiento_id: 5, saltado: null });
+  bd.cerrar();
 });
 
 test('Siri: lee el día, apunta, y su llave no abre lo demás', async () => {
