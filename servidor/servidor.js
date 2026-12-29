@@ -250,6 +250,11 @@ export function crearServidor({ datos, reloj = () => new Date(), consultarCambio
     if (pide.headers['x-forwarded-proto'] === 'https') resp.setHeader('Strict-Transport-Security', 'max-age=31536000');
     try {
       const url = new URL(pide.url, 'http://local');
+      // Por el túnel solo se entra cifrado. Una clave mandada por http no se acepta, y la página pasa a https.
+      if (origen(pide).publico && pide.headers['x-forwarded-proto'] === 'http') {
+        if (url.pathname.startsWith('/api/') || !/^[\w.:-]+$/.test(pide.headers.host ?? '')) falla('Use https:// en la dirección', 403);
+        return resp.writeHead(308, { ...CABECERAS, Location: `https://${pide.headers.host}/` }).end();
+      }
       if (url.pathname.startsWith('/api/')) await api(pide, resp, url);
       else if (pide.method === 'GET' || pide.method === 'HEAD') estatico(pide, resp, url);
       else falla('Método no permitido', 405);

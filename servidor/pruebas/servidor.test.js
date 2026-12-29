@@ -257,6 +257,10 @@ test('por el túnel: cada dirección tiene su propio freno y el dueño no queda 
   const dueno = await desde('198.51.100.7', 'clave-larga-1');
   assert.equal(dueno.estado, 200);
   assert.match(dueno.cab.get('strict-transport-security'), /max-age/);
+  const sinCifrar = { 'CF-Connecting-IP': '198.51.100.7', 'X-Forwarded-Proto': 'http' };
+  assert.equal((await nadie('POST', 'entrar', { usuario: 'ana', clave: 'clave-larga-1' }, sinCifrar)).estado, 403);
+  const r = await fetch(`${base}/`, { headers: sinCifrar, redirect: 'manual' });
+  assert.deepEqual([r.status, r.headers.get('location')], [308, `https://${new URL(base).host}/`]);
 });
 
 test('salir del hogar corta lo compartido', async () => {
