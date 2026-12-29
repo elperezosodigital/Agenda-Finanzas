@@ -12,6 +12,7 @@ struct Formulario: View {
     @EnvironmentObject var sesion: Sesion
     @Environment(\.dismiss) private var cerrar
     let hoja: Hoja
+    var pendiente: PorRevisar? = nil
     @State private var texto = ""
     @State private var detalle = ""
     @State private var monto = ""
@@ -27,6 +28,11 @@ struct Formulario: View {
     @State private var repite = "unico"
     @State private var cuotas = ""
     @State private var recordar = -1
+    @State private var recordar2 = -1
+    @State private var avisar = "todos"
+    @State private var para = 0
+    @State private var reservar = false
+    @State private var leyenda: String?
     @State private var recibo: ReciboSubido?
     var body: some View {
         NavigationStack {
@@ -34,20 +40,25 @@ struct Formulario: View {
                 switch hoja {
                 case .recibo: Text("Guárdelo ahora y anote el gasto después.").foregroundStyle(.secondary); CampoRecibo(recibo: $recibo, pendiente: true)
                 case .apunte: TextField("Apunte", text: $texto, axis: .vertical).lineLimit(4...10)
-                case .gasto, .ingreso: campoMonto; TextField("Detalle", text: $detalle); campoCategoria(hoja.rawValue); DatePicker("Fecha", selection: $fecha, displayedComponents: .date); campoCompartir; CampoRecibo(recibo: $recibo, pendiente: false)
+                case .gasto, .ingreso: if let leyenda { Text(leyenda).foregroundStyle(.secondary) }; campoMonto; TextField("Detalle", text: $detalle); campoCategoria(hoja.rawValue); DatePicker("Fecha", selection: $fecha, displayedComponents: .date); campoCompartir; if pendiente == nil { CampoRecibo(recibo: $recibo, pendiente: false, leido: proponer) }
                 case .negocio: campoMonto; TextField("Cliente", text: $texto); TextField("Detalle", text: $detalle); Picker("Cómo le pagaron", selection: $metodo) { ForEach(sesion.yo?.metodos ?? [], id: \.self) { Text($0) } }; DatePicker("Fecha", selection: $fecha, displayedComponents: .date); CampoRecibo(recibo: $recibo, pendiente: false)
                 case .evento:
                     TextField("Título", text: $texto); Toggle("Todo el día", isOn: $todoDia)
                     DatePicker("Empieza", selection: $fecha, displayedComponents: todoDia ? .date : [.date, .hourAndMinute]); DatePicker("Termina", selection: $fin, in: fecha..., displayedComponents: todoDia ? .date : [.date, .hourAndMinute])
                     TextField("Lugar", text: $detalle); campoRepite
-                    Picker("Recordarme", selection: $recordar) { ForEach([(-1, "Sin recordatorio"), (0, "A la hora"), (10, "10 minutos antes"), (30, "30 minutos antes"), (60, "1 hora antes"), (1440, "1 día antes")], id: \.0) { Text($0.1).tag($0.0) } }
+                    campoRecordar([(-1, "Sin recordatorio"), (0, "A la hora"), (10, "10 minutos antes"), (30, "30 minutos antes"), (60, "1 hora antes"), (1440, "1 día antes"), (10080, "1 semana antes")])
                     campoCompartir
+                    if let h = sesion.yo?.hogar, !h.isEmpty {
+                        if compartido { Picker("Para quién", selection: $para) { Text("Para los dos").tag(0); Text("Para mí").tag(sesion.yo?.id ?? -1); ForEach(h, id: \.id) { Text("Para \($0.nombre)").tag($0.id) } }; campoAvisar }
+                        else { Toggle("Que \(h.map(\.nombre).joined(separator: " y ")) vea solo “ocupado”", isOn: $reservar) }
+                    }
                 case .pago:
                     TextField("Qué hay que pagar", text: $texto); campoMonto; DatePicker("Vence", selection: $fecha, displayedComponents: .date); campoRepite
                     if repite != "unico" { TextField("Cuántas cuotas (opcional)", text: $cuotas) }
                     Toggle("El monto cambia cada vez", isOn: $variable); campoCategoria("gasto")
-                    Picker("Recordarme", selection: $recordar) { ForEach([(-1, "Sin recordatorio"), (0, "El mismo día"), (1, "1 día antes"), (3, "3 días antes"), (7, "1 semana antes")], id: \.0) { Text($0.1).tag($0.0) } }
+                    campoRecordar([(-1, "Sin recordatorio"), (0, "El mismo día"), (1, "1 día antes"), (3, "3 días antes"), (7, "1 semana antes")])
                     campoCompartir
+                    if compartido { campoAvisar }
                 }
             }
             .formStyle(.grouped).navigationTitle(hoja.nombre)
@@ -59,7 +70,14 @@ struct Formulario: View {
         .frame(minWidth: 320, minHeight: 420)
         .onAppear {
             moneda = sesion.yo?.moneda ?? "CRC"; categoria = sesion.yo?.categorias[hoja == .ingreso ? "ingreso" : "gasto"]?.first ?? "Otros"
-            if hoja == .pago { repite = "mensual"; recordar = 1; categoria = "Servicios" }; if hoja == .evento { recordar = 30 }
+            if hoja == .pago { repite = "mensual"; recordar = 3; recordar2 = 0; categoria = "Servicios" }; if hoja == .evento { recordar = 60 }
+            if let p = pendiente { recibo = ReciboSubido(id: p.id, nombre: p.nombre); if let s = p.sugerido { proponer(s) } }
+        }
+        .task { // un recibo subido desde la web todavía no se ha leído
+            guard let p = pendiente, p.sugerido == nil else { return }
+            leyenda = "Leyendo el recibo…"
+            let s = try? await Lector.proponer(p.id, Cliente.bajar("recibos/\(p.id)"))
+            leyenda = nil; if let s { proponer(s) }
         }
         .onChange(of: fecha) { antes, ahora in fin = fin.addingTimeInterval(ahora.timeIntervalSince(antes)) }
     }
@@ -76,6 +94,25 @@ struct Formulario: View {
     private var campoRepite: some View { Picker("Se repite", selection: $repite) { ForEach(repeticiones, id: \.0) { Text($0.1).tag($0.0) } } }
     @ViewBuilder private var campoCompartir: some View { if let h = sesion.yo?.hogar, !h.isEmpty { Toggle("Compartir con \(h.map(\.nombre).joined(separator: " y "))", isOn: $compartido) } }
 
+    private func campoRecordar(_ l: [(Int, String)]) -> some View {
+        Group {
+            Picker("Recordarme", selection: $recordar) { ForEach(l, id: \.0) { Text($0.1).tag($0.0) } }
+            Picker("Y otra vez", selection: $recordar2) { ForEach(l, id: \.0) { Text($0.1).tag($0.0) } }
+        }
+    }
+    private var campoAvisar: some View {
+        Picker("A quién avisar", selection: $avisar) { Text("A los dos").tag("todos"); Text("Solo a mí").tag("yo"); Text("Solo a \((sesion.yo?.hogar ?? []).map(\.nombre).joined(separator: " y "))").tag("otro") }
+    }
+    /// Llena solo lo que la persona no ha escrito.
+    private func proponer(_ s: Sugerido) {
+        guard hoja == .gasto, s.monto != nil || s.comercio != nil else { return }
+        if monto.isEmpty, let m = s.monto { monto = Formato.numero(m); if let x = s.moneda { moneda = x } }
+        if detalle.isEmpty, let c = s.comercio { detalle = c }
+        if let f = s.fecha { fecha = Formato.dia(f) }
+        if let c = s.categoria, sesion.yo?.categorias["gasto"]?.contains(c) == true { categoria = c }
+        leyenda = s.dudoso ? "La suma del recibo no calza. Revise bien el monto." : "Estos datos se leyeron del recibo. Revíselos antes de guardar."
+    }
+
     private func guardar() {
         if hoja == .recibo { sesion.cambios += 1; return cerrar() }
         var c: [String: Any] = [:]
@@ -84,11 +121,12 @@ struct Formulario: View {
             c["monto"] = m; c["moneda"] = moneda
         }
         let dia = Formato.fecha(fecha), ruta: String
-        if hoja == .evento || hoja == .pago { c["repeticion"] = repite; c["compartido"] = compartido; if recordar >= 0 { c["recordar"] = recordar } }
+        if hoja == .evento || hoja == .pago { c["repeticion"] = repite; c["compartido"] = compartido; if recordar >= 0 { c["recordar"] = recordar }; if recordar2 >= 0 { c["recordar2"] = recordar2 }; c["avisar"] = avisar }
         switch hoja {
         case .gasto, .ingreso: ruta = "movimientos"; c["tipo"] = hoja.rawValue; c["detalle"] = detalle; c["categoria"] = categoria; c["fecha"] = dia; c["compartido"] = compartido
         case .negocio: ruta = "negocio"; c["cliente"] = texto; c["detalle"] = detalle; c["metodo"] = metodo; c["fecha"] = dia
         case .evento: ruta = "eventos"; c["titulo"] = texto; c["lugar"] = detalle; c["todo_dia"] = todoDia; c["inicio"] = todoDia ? "\(dia)T00:00" : Formato.fechaHora(fecha); c["fin"] = todoDia ? "\(Formato.fecha(fin))T00:00" : Formato.fechaHora(fin)
+            if compartido { if para > 0 { c["para"] = para } } else { c["ocupado"] = reservar }
         case .pago: ruta = "pagos"; c["nombre"] = texto; c["vence"] = dia; c["categoria"] = categoria; c["variable"] = variable; if repite != "unico", let n = Int(cuotas) { c["cuotas"] = n }
         default: ruta = "notas"; c["texto"] = texto
         }
@@ -103,6 +141,7 @@ struct CampoRecibo: View {
     @EnvironmentObject var sesion: Sesion
     @Binding var recibo: ReciboSubido?
     let pendiente: Bool
+    var leido: (Sugerido) -> Void = { _ in }
     @State private var foto: PhotosPickerItem?
     @State private var archivo = false
     @State private var escaner = false
@@ -114,7 +153,7 @@ struct CampoRecibo: View {
             #endif
             PhotosPicker("Elegir foto o captura", selection: $foto, matching: .images)
             Button("Elegir PDF o archivo", systemImage: "folder") { archivo = true }
-            if subiendo { ProgressView("Subiendo…") } else if let recibo { Label("Listo: \(recibo.nombre)", systemImage: "checkmark.circle.fill").foregroundStyle(Color.hoja) }
+            if subiendo { ProgressView("Subiendo y leyendo…") } else if let recibo { Label("Listo: \(recibo.nombre)", systemImage: "checkmark.circle.fill").foregroundStyle(Color.hoja) }
         }
         .onChange(of: foto) { _, f in
             guard let f else { return }
@@ -129,7 +168,13 @@ struct CampoRecibo: View {
         .fullScreenCover(isPresented: $escaner) { Escaner { d in escaner = false; if let d { Task { await subir(d, "recibo.pdf") } } }.ignoresSafeArea() }
         #endif
     }
-    private func subir(_ d: Data, _ nombre: String) async { subiendo = true; await sesion.intentar { recibo = try await Cliente.subir(d, nombre: nombre, pendiente: pendiente) }; subiendo = false }
+    private func subir(_ d: Data, _ nombre: String) async {
+        subiendo = true
+        await sesion.intentar { recibo = try await Cliente.subir(d, nombre: nombre, pendiente: pendiente) }
+        // Si no se puede leer, el recibo igual queda guardado.
+        if let id = recibo?.id, let s = try? await Lector.proponer(id, d) { leido(s) }
+        subiendo = false
+    }
 }
 
 #if os(iOS)

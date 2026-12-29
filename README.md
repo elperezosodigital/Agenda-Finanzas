@@ -13,7 +13,7 @@ Agenda y finanzas personales para dos o más personas. Un servidor en una PC con
 
 Para actualizar, repita los pasos con el ZIP nuevo; los datos no se tocan. Para probar sin instalar: doble clic en `windows/Probar.bat`.
 
-**Conectar a su pareja:** inicial arriba a la derecha > *Código para mi pareja*. Con ese código crea su propio usuario. Cada quien ve solo lo suyo y lo que el otro marque como compartido.
+**Conectar a su pareja:** inicial arriba a la derecha > *Código para mi pareja*. Con ese código crea su propio usuario. Cada quien ve lo suyo y lo que el otro marque como compartido. En *Ajustes*, cada persona decide si la otra ve algo de lo que no comparte: nada (de fábrica), solo los totales o todo.
 
 ## Qué hace
 
@@ -21,26 +21,30 @@ Para actualizar, repita los pasos con el ZIP nuevo; los datos no se tocan. Para 
 |---|---|---|
 | Inicio con los próximos 8 días, pagos atrasados y total por pagar | Sí | Sí |
 | Eventos y pagos, únicos o repetidos, en cuotas o de monto variable | Sí | Crear, pagar y borrar; editar en el navegador |
-| Marcar pagado crea el gasto | Sí | Sí |
-| Finanzas propias y compartidas, colones y dólares | Sí | Sí |
+| Marcar pagado crea el gasto y ofrece adjuntar el comprobante; saltar un mes | Sí | Sí |
+| Borrar un solo día de un evento repetido, para quién es, ver solo “ocupado” | Sí | Sí |
+| Finanzas propias y compartidas, en colones y dólares, con el total en una sola moneda | Sí | Sí |
 | Ingresos del negocio (solo entradas, privado) | Sí | Sí |
 | Recibos: foto, captura, PDF y bandeja por revisar | Sí | Sí, con el escáner de Apple |
+| Leer comercio, fecha y total del recibo | Muestra lo que ya leyó una app | Sí, en el propio aparato |
+| Dos recordatorios por anotación y a quién avisar | Sí | Sí |
 | Recordatorios | Con la página abierta | Notificaciones del aparato |
 | Siri | Con Atajos, ver [docs/siri.md](docs/siri.md) | Sí |
 | Reloj | | Ver los próximos días y apuntar por voz |
 
 ## Lo que todavía no hace
 
-- No lee solo los datos del recibo ni el XML de factura electrónica: guarda el archivo y usted escribe el monto.
-- No convierte entre colones y dólares: muestra un total por moneda.
+- No lee el XML de factura electrónica. Los datos leídos de una foto pueden venir mal: revíselos siempre.
+- El tipo de cambio es el de venta que publica Hacienda, o el que usted escriba en *Ajustes*. Cada movimiento guarda el del día en que se anotó.
 - No lleva cuentas de quién le debe a quién.
-- Un evento repetido se cambia o se borra completo, no una sola fecha.
+- De un evento repetido se puede borrar una sola fecha, pero al cambiarlo se cambian todas.
 - Las apps necesitan llegar al servidor; no trabajan sin conexión, salvo los recordatorios ya programados.
 - Si otra persona cambia algo, el aviso en el teléfono se actualiza al abrir la app o cuando iOS le da un repaso. El aviso inmediato necesita el servicio de notificaciones de Apple (APNs), pendiente.
 
 ## Seguridad
 
-- Dentro de la casa la conexión es `http`, sin cifrar. **No abra el puerto en el router.** Para usarlo fuera de la casa hace falta una red privada con HTTPS, como Tailscale, o un túnel; queda pendiente decidirlo.
+- Dentro de la casa la conexión es `http`, sin cifrar. **No abra el puerto en el router.** Para usarlo fuera de la casa, cree en Cloudflare un túnel que apunte a `http://localhost:8377` y ejecute `windows\Tunel.ps1` como administrador: la conexión va cifrada y no se abre nada en el router.
+- Por el túnel nadie puede crear el primer usuario; los demás necesitan un código de invitación. Quien falla la clave 8 veces espera 15 minutos.
 - Las claves se guardan cifradas con scrypt y los recibos solo los abre quien tiene permiso.
 - La base de datos se respalda cada día en `ProgramData\AgendaFinanzas\datos\respaldos` (14 días). Está en el mismo disco y **no incluye los recibos**: copie de vez en cuando toda la carpeta `datos` a otro lugar.
 

@@ -53,6 +53,30 @@ const fs = require('node:fs'), os = require('node:os'), path = require('node:pat
     await a.click('[data-a=ajustes]'); await a.click('[data-a=llave-siri]'); await a.waitForSelector('#llave .codigo'); await a.click('[data-a=salir]'); await a.waitForSelector('[data-form=entrar]');
     await a.fill('[name=usuario]', 'diego'); await a.fill('[name=clave]', 'mala'); await a.click('.caja .boton'); await a.waitForSelector('.mensaje.mal');
     await a.fill('[name=clave]', 'una-clave-larga'); await a.click('.caja .boton'); await a.waitForSelector('.tira');
+    // comprobante al pagar, saltar un pago, quitar un solo día, ocupado, privacidad y recibo leído
+    const manana = await a.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 1); return new Intl.DateTimeFormat('en-CA').format(d); });
+    await nuevo(a, 'pago'); await a.fill('[name=nombre]', 'Gimnasio'); await a.fill('[name=monto]', '18000'); await guardar(a);
+    await a.locator('.item', { hasText: 'Gimnasio' }).locator('[data-a=pagar]').click(); await a.click('.mensaje [data-a=comprobante]');
+    await a.locator('dialog [data-recibo]').nth(1).setInputFiles(path.join(__dirname, '..', '..', 'web', 'icono-180.png')); await a.waitForFunction(() => document.querySelector('[data-estado]').textContent.startsWith('Recibo listo')); await guardar(a);
+    await nuevo(a, 'pago'); await a.fill('[name=nombre]', 'Curso'); await a.fill('[name=monto]', '20'); await a.selectOption('[name=moneda]', 'USD'); await a.selectOption('[name=repeticion]', 'semanal'); await a.fill('[name=vence]', manana); await guardar(a);
+    await a.locator('.item', { hasText: 'Curso' }).first().locator('.abre').click(); await a.click('[data-a=saltar]'); await a.waitForSelector('dialog', { state: 'detached' }); await a.locator('.item.pagado', { hasText: 'Este se saltó' }).waitFor();
+    await nuevo(a, 'evento'); await a.fill('[name=titulo]', 'Yoga'); await a.selectOption('[name=repeticion]', 'diario'); await a.check('[name=ocupado]'); await guardar(a);
+    assert.equal(await a.locator('.item', { hasText: 'Yoga' }).count(), 8);
+    await a.locator('.item', { hasText: 'Yoga' }).nth(1).locator('.abre').click(); await a.click('[data-a=borrar-uno]'); await a.click('[data-a=borrar-uno]'); await a.waitForSelector('dialog', { state: 'detached' });
+    await a.waitForFunction(() => [...document.querySelectorAll('.item')].filter(x => /Yoga/.test(x.textContent)).length === 7);
+    await nuevo(a, 'gasto'); await a.fill('[name=monto]', '10'); await a.selectOption('[name=moneda]', 'USD'); await a.fill('[name=detalle]', 'Suscripción'); await guardar(a);
+    await a.click('[data-a=ajustes]'); await a.fill('[name=tipo_cambio]', '505,30'); await a.selectOption('[name=privacidad]', 'todo'); await a.check('[name=negocio_en_casa]'); await a.click('[data-form=perfil] .boton'); await a.waitForSelector('dialog', { state: 'detached' });
+    await a.waitForSelector('.todo-en'); await foto(a, 'inicio');
+    await a.click('.nuevo'); await a.click('[data-a=nuevo-recibo]'); await a.locator('[data-recibo]').nth(1).setInputFiles(path.join(__dirname, '..', '..', 'web', 'icono-192.png')); await a.waitForSelector('dialog', { state: 'detached' });
+    await a.click('[data-v=finanzas]'); await a.waitForSelector('.revisar');
+    await a.evaluate(async () => { const { por_revisar: [r] } = await (await fetch('/api/finanzas?mes=2027-01&ambito=mias')).json(); await fetch(`/api/recibos/${r.id}/texto`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: 'SODA TAPIA\nTotal ₡12.500' }) }); });
+    await a.click('[data-k=mias]'); await a.locator('.revisar', { hasText: 'SODA TAPIA' }).waitFor(); await foto(a, 'finanzas');
+    await a.click('[data-a=completar]'); assert.equal(await a.inputValue('dialog [name=monto]'), '12500'); assert.equal(await a.inputValue('dialog [name=detalle]'), 'SODA TAPIA'); await guardar(a);
+    await a.click('[data-v=negocio]'); await a.waitForSelector('.anio p'); await foto(a, 'negocio');
+    await b.reload(); await b.waitForSelector('.tira'); await b.locator('.item', { hasText: 'Diego: ocupado' }).first().waitFor(); assert.doesNotMatch(await b.textContent('#vista'), /Yoga/); await foto(b, 'inicio-ana');
+    await b.click('[data-a=avisos]'); await b.locator('dialog .item', { hasText: 'Diego borró: Dentista' }).waitFor(); await b.click('[data-a=cerrar]');
+    await b.click('[data-v=finanzas]'); await b.click('[data-k=pareja]'); await b.locator('.item', { hasText: 'Almuerzo' }).waitFor(); await foto(b, 'finanzas-ana');
+    await nuevo(b, 'evento'); await b.check('[name=compartido]'); await foto(b, 'evento-ana');
     assert.deepEqual(errores, []);
     console.log('Recorrido completo sin errores');
   } finally { await nav.close(); s.kill(); await new Promise(r => s.once('exit', r)); fs.rmSync(datos, { recursive: true, force: true }); }

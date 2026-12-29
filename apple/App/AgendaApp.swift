@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 #if os(iOS)
 import BackgroundTasks
 #endif
@@ -7,6 +8,8 @@ import BackgroundTasks
     @Published var yo: Yo?
     @Published var error: String?
     @Published var cambios = 0 // las pantallas se vuelven a cargar cuando cambia
+    @Published var pagado: Pagado? // recién pagado: se ofrece adjuntar el comprobante
+    struct Pagado: Identifiable { let id: Int }
     @Published var conectado = Credencial.token != nil
 
     func intentar(_ f: () async throws -> Void) async {
@@ -45,7 +48,7 @@ import BackgroundTasks
 @main struct AgendaApp: App {
     @StateObject private var sesion = Sesion()
     @Environment(\.scenePhase) private var fase
-    init() { EnlaceReloj.unico.activar() }
+    init() { EnlaceReloj.unico.activar(); UNUserNotificationCenter.current().delegate = MostrarAvisos.unico }
     var body: some Scene {
         WindowGroup {
             Group { if sesion.conectado { Principal() } else { Entrar() } }
@@ -72,7 +75,7 @@ struct Entrar: View {
     @State private var ocupado = false
     var body: some View {
         Form {
-            Section { Text("Su agenda y sus finanzas").font(.title2.bold()); Text("Escriba la dirección que muestra su servidor Windows, por ejemplo 192.168.1.20:8377.").foregroundStyle(.secondary) }
+            Section { Text("Su agenda y sus finanzas").font(.title2.bold()); Text("Escriba la dirección que muestra su servidor Windows, por ejemplo agenda.midominio.com o 192.168.1.20:8377.").foregroundStyle(.secondary) }
             Section {
                 TextField("Servidor", text: $servidor)
                 TextField("Usuario", text: $usuario).textContentType(.username)

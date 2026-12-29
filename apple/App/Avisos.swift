@@ -25,14 +25,33 @@ enum Avisos {
             var f = DateComponents(year: n[0], month: n[1], day: n[2], hour: n[3], minute: n[4]); f.timeZone = huso
             try await centro.add(UNNotificationRequest(identifier: a.clave, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: f, repeats: false)))
         }
+        try await contarCambios(centro)
     }
-    static func quitar() { UNUserNotificationCenter.current().removeAllPendingNotificationRequests() }
+    /// Lo que la pareja agregó, cambió o borró. Se revisa al abrir la app y en cada repaso del sistema.
+    private static func contarCambios(_ centro: UNUserNotificationCenter) async throws {
+        struct R: Decodable { let avisos: [Aviso] }
+        let r: R = try await Cliente.pedir("GET", "avisos")
+        let cajon = UserDefaults.standard, visto = cajon.object(forKey: "avisoVisto") as? Int
+        cajon.set(r.avisos.map(\.id).max() ?? visto ?? 0, forKey: "avisoVisto")
+        guard let visto else { return } // la primera vez no se repite lo viejo
+        for a in r.avisos where a.id > visto && a.clave.hasPrefix("cambio-") {
+            let c = UNMutableNotificationContent(); c.title = a.titulo; c.body = a.texto; c.sound = .default
+            try await centro.add(UNNotificationRequest(identifier: a.clave, content: c, trigger: nil))
+        }
+    }
+    static func quitar() { UNUserNotificationCenter.current().removeAllPendingNotificationRequests(); UserDefaults.standard.removeObject(forKey: "avisoVisto") }
     #if os(iOS)
     static func pedirRepaso() {
         let p = BGAppRefreshTaskRequest(identifier: tarea); p.earliestBeginDate = .now.addingTimeInterval(3600)
         try? BGTaskScheduler.shared.submit(p)
     }
     #endif
+}
+
+/// Sin esto, los avisos no se ven mientras la app está abierta.
+final class MostrarAvisos: NSObject, UNUserNotificationCenterDelegate {
+    static let unico = MostrarAvisos()
+    func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions { [.banner, .list, .sound] }
 }
 
 /// Le pasa al reloj la dirección y la llave, para no escribir la clave en la muñeca.

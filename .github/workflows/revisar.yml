@@ -24,6 +24,16 @@ jobs:
           .\windows\Instalar.ps1 -SinPreguntas
           $e = Invoke-RestMethod http://localhost:8377/api/estado
           if (-not $e.nuevo) { throw 'El servidor no respondió como nuevo' }
+          $cuenta = @{ usuario = 'prueba'; nombre = 'Prueba'; clave = 'clave-de-prueba-1' } | ConvertTo-Json
+          Invoke-RestMethod http://localhost:8377/api/registro -Method Post -ContentType 'application/json' -Body $cuenta | Out-Null
+          .\windows\Instalar.ps1 -SinPreguntas
+          if ((Invoke-RestMethod http://localhost:8377/api/estado).nuevo) { throw 'Actualizar perdió los datos' }
+          Invoke-RestMethod http://localhost:8377/api/entrar -Method Post -ContentType 'application/json' -Body $cuenta | Out-Null
+          $permisos = (Get-Acl "$env:ProgramData\AgendaFinanzas\datos\agenda.db").Access.IdentityReference | ForEach-Object { $_.Translate([Security.Principal.SecurityIdentifier]).Value } | Sort-Object -Unique
+          if (Compare-Object $permisos 'S-1-5-18', 'S-1-5-19', 'S-1-5-32-544') { throw "Permisos inesperados: $permisos" }
+          $v = (Get-Content servidor\package.json -Raw | ConvertFrom-Json).version
+          if ((Invoke-RestMethod http://localhost:8377/api/estado).version -ne $v) { throw 'Actualizar no dejó la versión nueva' }
+          if (@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*AgendaFinanzas\servidor*' }).Count -ne 1) { throw 'Debe quedar un solo servidor' }
           .\windows\Desinstalar.ps1
           if (-not (Test-Path "$env:ProgramData\AgendaFinanzas\datos\agenda.db")) { throw 'Desinstalar no debe borrar los datos' }
   apple:

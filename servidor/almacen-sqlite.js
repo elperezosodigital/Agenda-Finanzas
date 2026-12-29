@@ -1,14 +1,17 @@
 import { DatabaseSync } from 'node:sqlite';
 import { TABLAS } from './comun/nucleo.js';
 
-const ENTEROS = new Set(['usuario_id', 'hogar_id', 'pago_id', 'movimiento_id', 'recibo_id', 'monto', 'todo_dia', 'compartido', 'recordar', 'hecha', 'leido', 'tamano', 'variable', 'cuotas', 'pendiente']);
-const UNICOS = { usuarios: 'usuario', pagos_hechos: 'pago_id, fecha', avisos: 'usuario_id, clave' };
+const ENTEROS = new Set(['usuario_id', 'hogar_id', 'pago_id', 'movimiento_id', 'recibo_id', 'monto', 'todo_dia', 'compartido', 'recordar', 'hecha', 'leido', 'tamano', 'variable', 'cuotas', 'pendiente', 'recordar2', 'para', 'ocupado', 'saltado', 'evento_id', 'tipo_cambio', 'negocio_en_casa', 'cambio', 'valor', 'ref']);
+const UNICOS = { usuarios: 'usuario', pagos_hechos: 'pago_id, fecha', avisos: 'usuario_id, clave', eventos_quitados: 'evento_id, fecha', cambios: 'fecha' };
 
 export function almacenSqlite(archivo) {
   const bd = new DatabaseSync(archivo);
   bd.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;');
   const crear = (n, campos) => {
     bd.exec(`CREATE TABLE IF NOT EXISTS ${n} (id INTEGER PRIMARY KEY AUTOINCREMENT, ${campos.map(c => `${c} ${ENTEROS.has(c) ? 'INTEGER' : 'TEXT'}`).join(', ')}) STRICT`);
+    // Una base de una versión anterior recibe los campos nuevos vacíos.
+    const hay = new Set(bd.prepare(`PRAGMA table_info(${n})`).all().map(c => c.name));
+    for (const c of campos) if (!hay.has(c)) bd.exec(`ALTER TABLE ${n} ADD COLUMN ${c} ${ENTEROS.has(c) ? 'INTEGER' : 'TEXT'}`);
     if (campos.includes('usuario_id')) bd.exec(`CREATE INDEX IF NOT EXISTS ${n}_usuario ON ${n}(usuario_id)`);
     if (UNICOS[n]) bd.exec(`CREATE UNIQUE INDEX IF NOT EXISTS ${n}_unico ON ${n}(${UNICOS[n]})`);
   };
