@@ -38,7 +38,10 @@ try {
     Copy-Item "$origen\$c" $programa -Recurse
   }
   # Solo el sistema, los administradores y el servicio pueden leer las finanzas. Se usan SID porque los nombres cambian con el idioma.
-  icacls $base /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-19:(OI)(CI)M' /T /Q | Out-Null
+  icacls $base /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-19:(OI)(CI)M' /Q | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw 'No se pudieron proteger los datos.' }
+  # Lo de adentro hereda de la carpeta. Con /T en la línea de arriba, los archivos que ya existen quedarían sin permisos.
+  icacls "$base\*" /reset /T /Q | Out-Null
   if ($LASTEXITCODE -ne 0) { throw 'No se pudieron proteger los datos.' }
 
   Set-Content "$programa\arrancar.cmd" -Encoding OEM -Value @(
