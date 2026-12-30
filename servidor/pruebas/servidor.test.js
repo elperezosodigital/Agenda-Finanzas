@@ -285,4 +285,5 @@ test('editar cada cosa responde bien y el cambio queda', async () => {
     const x = await ana('GET', `${tabla}/${id}`);
     for (const k of Object.keys(cambio)) assert.equal(x[k], tabla === 'movimientos' && k === 'monto' ? 800 : k === 'compartido' ? 1 : cambio[k], `${tabla}.${k}`);
   }
+  assert.ok((await ana('GET', 'avisos')).avisos.concat((await beto('GET', 'avisos')).avisos).every(a => !a.texto.includes('..')));
 });
