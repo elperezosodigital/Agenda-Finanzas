@@ -30,6 +30,8 @@ enum Formato {
     static func fecha(_ d: Date) -> String { formato("yyyy-MM-dd").string(from: d) }
     static func fechaHora(_ d: Date) -> String { formato("yyyy-MM-dd'T'HH:mm").string(from: d) }
     static func dia(_ t: String) -> Date { formato("yyyy-MM-dd").date(from: t) ?? .now }
+    /// "2026-12-30T09:00" en hora de pared, sin cambiar de huso.
+    static func momento(_ t: String) -> Date { let f = formato("yyyy-MM-dd'T'HH:mm"); f.isLenient = true; return f.date(from: t) ?? dia(String(t.prefix(10))) }
     static func bonita(_ t: String, _ plantilla: String = "EEEEdMMMM") -> String {
         let f = DateFormatter(); f.locale = espanol; f.setLocalizedDateFormatFromTemplate(plantilla)
         let s = f.string(from: dia(t)); return s.prefix(1).uppercased() + s.dropFirst()

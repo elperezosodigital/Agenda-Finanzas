@@ -6,7 +6,7 @@ ID = 'com.elperezosodigital.agendafinanzas'
 p = Xcodeproj::Project.new('AgendaFinanzas.xcodeproj')
 p.root_object.development_region = 'es'
 p.root_object.known_regions = %w[es Base]
-comunes = { 'SWIFT_VERSION' => '5.0', 'MARKETING_VERSION' => '0.2', 'CURRENT_PROJECT_VERSION' => '2', 'CODE_SIGN_STYLE' => 'Automatic', 'GENERATE_INFOPLIST_FILE' => 'YES',
+comunes = { 'SWIFT_VERSION' => '5.0', 'MARKETING_VERSION' => '0.3', 'CURRENT_PROJECT_VERSION' => '3', 'CODE_SIGN_STYLE' => 'Automatic', 'GENERATE_INFOPLIST_FILE' => 'YES',
             'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon', 'INFOPLIST_KEY_CFBundleDisplayName' => 'Agenda Finanzas', 'DEVELOPMENT_TEAM' => '7QSA2NAQY9',
             'PRODUCT_NAME' => '$(TARGET_NAME)', 'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES' }
 app = p.new_target(:application, 'AgendaFinanzas', :ios, '17.0', nil, :swift)
