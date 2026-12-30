@@ -252,9 +252,9 @@ struct CampoRecibo: View {
             Button("Elegir PDF o archivo", systemImage: "folder") { archivo = true }
             if subiendo { ProgressView("Subiendo y leyendo…") } else if let recibo { Label(recibo.nombre.isEmpty ? "Ya tiene un recibo. Si sube otro, lo reemplaza." : "Listo: \(recibo.nombre)", systemImage: "checkmark.circle.fill").foregroundStyle(Color.hoja)
                 Button("Ver recibo", systemImage: "eye") { viendo = true }
+                    .sheet(isPresented: $viendo) { VerRecibo(recibo: recibo.id) } // en la Section se repetiría por fila y cerraría el formulario
             }
         }
-        .sheet(isPresented: $viendo) { if let recibo { VerRecibo(recibo: recibo.id) } }
         .onChange(of: foto) { _, f in
             guard let f else { return }
             Task { if let d = try? await f.loadTransferable(type: Data.self) { await subir(d, "captura.\(f.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg")") } else { sesion.error = "No se pudo leer la foto" } }
