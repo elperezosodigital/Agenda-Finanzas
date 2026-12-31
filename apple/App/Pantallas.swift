@@ -11,6 +11,8 @@ struct Principal: View {
     @EnvironmentObject var sesion: Sesion
     @State private var hoja: Hoja?
     @State private var ajustes = false
+    @State private var campana = false
+    @State private var porAbrir: Sesion.Abierto?
     @State private var comprobante: Sesion.Pagado?
     var body: some View {
         TabView {
@@ -23,6 +25,9 @@ struct Principal: View {
         .sheet(item: $hoja) { Formulario(hoja: $0) }
         .sheet(isPresented: $ajustes) { Ajustes() }
         .sheet(item: $comprobante) { Comprobante(movimiento: $0.id) }
+        .sheet(item: $sesion.abierto) { Editar(abierto: $0) }
+        .sheet(item: $sesion.viendo) { VerRecibo(recibo: $0.id) }
+        .sheet(isPresented: $campana, onDismiss: { if let p = porAbrir { porAbrir = nil; sesion.abierto = p } }) { ListaAvisos(abrir: $porAbrir) }
         .alert("Pagado", isPresented: Binding(get: { sesion.pagado != nil }, set: { if !$0 { sesion.pagado = nil } }), presenting: sesion.pagado) { p in
             Button("Adjuntar comprobante") { comprobante = p }
             Button("Ahora no", role: .cancel) {}
@@ -32,6 +37,7 @@ struct Principal: View {
         NavigationStack {
             v().navigationTitle(nombre).toolbar {
                 Menu { ForEach(Hoja.allCases) { h in Button(h.nombre, systemImage: h.icono) { hoja = h } } } label: { Label("Agregar", systemImage: "plus.circle.fill") }
+                Button("Avisos", systemImage: sesion.avisos.contains { $0.leido == 0 } ? "bell.badge" : "bell") { campana = true }
                 Button("Ajustes", systemImage: "gearshape") { ajustes = true }
             }
         }.tabItem { Label(nombre, systemImage: icono) }
@@ -60,6 +66,7 @@ struct Renglon: View {
     @State private var monto = ""
     var body: some View {
         HStack(spacing: 12) {
+            Button(action: abrir) { HStack(spacing: 12) {
             if sesion.yo?.hogar.isEmpty == false { RoundedRectangle(cornerRadius: 2).fill(item.color == "ambos" ? Color.arena : item.color == "b" ? .azul : .hoja).frame(width: 4).accessibilityHidden(true) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.titulo).font(.body.weight(.semibold)).strikethrough(item.pagado == true || item.saltado == true)
@@ -67,6 +74,7 @@ struct Renglon: View {
             }
             Spacer()
             if let m = item.monto, let mo = item.moneda { Text(Formato.monto(m, mo)).font(.body.weight(.bold)).monospacedDigit() }
+            }.contentShape(.rect) }.buttonStyle(.plain).accessibilityHint("Abre para editar")
             if item.esPago {
                 Button { if !item.pendiente { despagar() } else if item.variable == 1 { monto = "\((item.monto ?? 0) / 100)"; preguntar = true } else { pagar(nil) } } label: {
                     Image(systemName: item.pagado == true ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(item.pagado == true ? Color.hoja : item.vencido == true ? .red : .cafe)
@@ -85,8 +93,12 @@ struct Renglon: View {
             Button("Cancelar", role: .cancel) {}
         }
     }
+    private func abrir() {
+        if item.reservado == true { sesion.error = "Su pareja marcó ese rato como ocupado, sin más detalles."; return }
+        sesion.abierto = .init(tabla: item.esPago ? "pagos" : "eventos", numero: item.numero, fecha: item.ocurrencia ?? item.fecha)
+    }
     private var detalle: String {
-        var p = [conFecha ? Formato.bonita(item.fecha, "dMMM") : item.esPago ? "Pago" : item.hora.map(Formato.hora) ?? "Todo el día"]
+        var p = [conFecha ? Formato.bonita(item.fecha, "dMMM") : item.esPago ? "Pago" : item.hora.map(Formato.hora) ?? item.hora_fin.map { "Hasta \(Formato.hora($0))" } ?? "Todo el día"]
         if item.saltado == true { p.append("Este se saltó") } else if item.vencido == true { p.append("Vencido") }
         if let x = item.para { p.append("Para \(x)") }
         if let l = item.lugar, !l.isEmpty { p.append(l) }
@@ -214,11 +226,17 @@ struct VistaFinanzas: View {
                 Section("Movimientos") {
                     ForEach(d.movimientos) { m in
                         HStack {
-                            Image(systemName: m.tipo == "gasto" ? "arrow.up.circle" : "arrow.down.circle").foregroundStyle(m.tipo == "gasto" ? Color.cafe : .hoja)
-                            VStack(alignment: .leading) { Text(m.detalle.isEmpty ? m.categoria : m.detalle); Text("\(Formato.bonita(m.fecha, "dMMM")) · \(m.categoria)\(m.mio ? "" : " · \(m.de)")").font(.subheadline).foregroundStyle(.secondary) }
-                            Spacer()
-                            if m.recibo_id != nil { Image(systemName: "paperclip").accessibilityLabel("Tiene recibo") }
-                            Text(Formato.monto(m.monto, m.moneda)).bold().monospacedDigit()
+                            Button {
+                                if ambito == "pareja" { sesion.error = "Solo quien lo anotó puede abrirlo." } else { sesion.abierto = .init(tabla: "movimientos", numero: m.id) }
+                            } label: {
+                                HStack {
+                                    Image(systemName: m.tipo == "gasto" ? "arrow.up.circle" : "arrow.down.circle").foregroundStyle(m.tipo == "gasto" ? Color.cafe : .hoja)
+                                    VStack(alignment: .leading) { Text(m.detalle.isEmpty ? m.categoria : m.detalle); Text("\(Formato.bonita(m.fecha, "dMMM")) · \(m.categoria)\(m.mio ? "" : " · \(m.de)")").font(.subheadline).foregroundStyle(.secondary) }
+                                    Spacer()
+                                    Text(Formato.monto(m.monto, m.moneda)).bold().monospacedDigit()
+                                }.contentShape(.rect)
+                            }.buttonStyle(.plain)
+                            BotonRecibo(recibo: m.recibo_id)
                         }.swipeActions { if m.mio { Borrar(ruta: "movimientos/\(m.id)") } }
                     }
                 }
@@ -242,6 +260,7 @@ struct Cambiar: View {
 }
 
 struct VistaNegocio: View {
+    @EnvironmentObject var sesion: Sesion
     @State private var anio = Calendar.current.component(.year, from: .now)
     var body: some View {
         VStack(spacing: 8) {
@@ -250,7 +269,12 @@ struct VistaNegocio: View {
                 Section { ForEach(d.meses.sorted { $0.key < $1.key }, id: \.key) { m, v in LabeledContent("Total \(String(anio))", value: Formato.monto(v.reduce(0, +), m)).font(.title3.bold()) }; trimestre(d); if let u = d.en_una { LabeledContent("Todo en \(u.moneda == "USD" ? "dólares" : "colones")", value: Formato.monto(u.ingresos, u.moneda)) }; Text("Solo entradas. Nadie más las ve.").foregroundStyle(.secondary) }
                 Section("Entradas") {
                     ForEach(d.ingresos) { i in
-                        HStack { VStack(alignment: .leading) { Text(i.cliente.isEmpty ? "Entrada" : i.cliente); Text("\(Formato.bonita(i.fecha, "dMMM")) · \(i.metodo)").font(.subheadline).foregroundStyle(.secondary) }; Spacer(); Text(Formato.monto(i.monto, i.moneda)).bold().monospacedDigit() }
+                        HStack {
+                            Button { sesion.abierto = .init(tabla: "negocio", numero: i.id) } label: {
+                                HStack { VStack(alignment: .leading) { Text(i.cliente.isEmpty ? "Entrada" : i.cliente); Text("\(Formato.bonita(i.fecha, "dMMM")) · \(i.metodo)").font(.subheadline).foregroundStyle(.secondary) }; Spacer(); Text(Formato.monto(i.monto, i.moneda)).bold().monospacedDigit() }.contentShape(.rect)
+                            }.buttonStyle(.plain)
+                            BotonRecibo(recibo: i.recibo_id)
+                        }
                             .swipeActions { Borrar(ruta: "negocio/\(i.id)") }
                     }
                 }
@@ -278,9 +302,14 @@ struct VistaApuntes: View {
         Cargador<R, _>(ruta: "notas") { r in
             if r.notas.isEmpty { Text("Todavía no hay apuntes.").foregroundStyle(.secondary) }
             ForEach(r.notas) { n in
-                Button { Task { _ = await sesion.cambio { let _: Vacio = try await Cliente.pedir("PATCH", "notas/\(n.id)", ["hecha": n.hecha == 0]) } } } label: {
-                    Label { Text(n.texto).strikethrough(n.hecha == 1).foregroundStyle(n.hecha == 1 ? .secondary : .primary) } icon: { Image(systemName: n.hecha == 1 ? "checkmark.circle.fill" : "circle") }
-                }.buttonStyle(.plain).swipeActions { Borrar(ruta: "notas/\(n.id)") }
+                HStack(alignment: .firstTextBaseline) {
+                    Button { Task { _ = await sesion.cambio { let _: Vacio = try await Cliente.pedir("PATCH", "notas/\(n.id)", ["hecha": n.hecha == 0]) } } } label: {
+                        Image(systemName: n.hecha == 1 ? "checkmark.circle.fill" : "circle").font(.title3)
+                    }.buttonStyle(.borderless).accessibilityLabel(n.hecha == 1 ? "Dejar pendiente otra vez" : "Marcar como hecho")
+                    Button { sesion.abierto = .init(tabla: "notas", numero: n.id) } label: {
+                        Text(n.texto).strikethrough(n.hecha == 1).foregroundStyle(n.hecha == 1 ? .secondary : .primary).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+                    }.buttonStyle(.plain).accessibilityHint("Abre para editar")
+                }.swipeActions { Borrar(ruta: "notas/\(n.id)") }
             }
         }
     }

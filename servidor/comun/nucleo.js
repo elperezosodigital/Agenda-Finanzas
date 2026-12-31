@@ -359,7 +359,7 @@ export function crearNucleo(bd, { reloj = () => new Date() } = {}) {
     revisado(d);
     const y = bd.uno(tabla, { id: x.id }), cambiados = [...new Set(Object.keys(d).filter(k => NOMBRES[k] && d[k] !== x[k]).map(k => NOMBRES[k]))];
     if (y.compartido && !x.compartido) contar(tabla, yo, 'compartió', y);
-    else if (cambiados.length) contar(tabla, yo, 'cambió', y, `Cambió ${unir(cambiados)}. ${y.inicio ? `Es el ${diaCorto(y.inicio)}${y.todo_dia ? '' : ` a las ${horaCorta(y.inicio)}`}` : `${mostrarMonto(y.monto, y.moneda)}, vence el ${diaCorto(y.vence)}`}.`);
+    else if (cambiados.length && ['eventos', 'pagos'].includes(tabla)) contar(tabla, yo, 'cambió', y, `Cambió ${unir(cambiados)}. ${y.inicio ? `Es el ${diaCorto(y.inicio)}${y.todo_dia ? '' : ` a las ${horaCorta(y.inicio)}`}` : `${mostrarMonto(y.monto, y.moneda)}, vence el ${diaCorto(y.vence)}`}.`.replace('..', '.'));
     return y;
   }
   function borrar(tabla, yo, cual, solo) {

@@ -269,3 +269,21 @@ test('salir del hogar corta lo compartido', async () => {
   assert.deepEqual((await ana('GET', 'yo')).hogar, []);
   assert.equal(fs.readdirSync(path.join(datos, 'respaldos')).length, 1);
 });
+
+test('editar cada cosa responde bien y el cambio queda', async () => {
+  const f = { fecha: '2027-01-10', moneda: 'CRC' };
+  for (const [tabla, nuevo, cambio] of [
+    ['movimientos', gasto(), { monto: 700, moneda: 'USD', categoria: 'Salud', detalle: 'Farmacia', compartido: true }],
+    ['negocio', { ...f, monto: 100, metodo: 'Efectivo' }, { monto: 900, moneda: 'USD', cliente: 'Nuevo' }],
+    ['eventos', { titulo: 'A', inicio: '2027-01-10T09:00', fin: '2027-01-10T10:00', repeticion: 'unico', compartido: true }, { titulo: 'B', fin: '2027-01-10T11:00' }],
+    ['pagos', { ...f, nombre: 'Luz', monto: 100, vence: '2027-01-10', repeticion: 'mensual', categoria: 'Servicios', compartido: true }, { monto: 200, categoria: 'Salud' }],
+    ['notas', { texto: 'uno' }, { texto: 'dos' }],
+  ]) {
+    const { id } = await ana('POST', tabla, nuevo);
+    assert.equal((await ana('PATCH', `${tabla}/${id}`, cambio)).estado, 200, tabla);
+    if (tabla === 'movimientos') assert.equal((await ana('PATCH', `${tabla}/${id}`, { monto: 800 })).estado, 200, 'ya compartido');
+    const x = await ana('GET', `${tabla}/${id}`);
+    for (const k of Object.keys(cambio)) assert.equal(x[k], tabla === 'movimientos' && k === 'monto' ? 800 : k === 'compartido' ? 1 : cambio[k], `${tabla}.${k}`);
+  }
+  assert.ok((await ana('GET', 'avisos')).avisos.concat((await beto('GET', 'avisos')).avisos).every(a => !a.texto.includes('..')));
+});

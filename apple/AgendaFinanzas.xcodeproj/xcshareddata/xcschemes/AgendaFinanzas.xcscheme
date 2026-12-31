@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5F954228DB7E43752F2B110C"
+               BlueprintIdentifier = "790A1FCFD84FE6D891BB0433"
                BuildableName = "AgendaFinanzas.app"
                BlueprintName = "AgendaFinanzas"
                ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5F954228DB7E43752F2B110C"
+            BlueprintIdentifier = "790A1FCFD84FE6D891BB0433"
             BuildableName = "AgendaFinanzas.app"
             BlueprintName = "AgendaFinanzas"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "42B166CB9EF18CCC5E04BEDA"
+               BlueprintIdentifier = "9E4C2DDC4B2336E282CC1ECC"
                BuildableName = "Pruebas.xctest"
                BlueprintName = "Pruebas"
                ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -63,7 +63,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5F954228DB7E43752F2B110C"
+            BlueprintIdentifier = "790A1FCFD84FE6D891BB0433"
             BuildableName = "AgendaFinanzas.app"
             BlueprintName = "AgendaFinanzas"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">
@@ -80,7 +80,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5F954228DB7E43752F2B110C"
+            BlueprintIdentifier = "790A1FCFD84FE6D891BB0433"
             BuildableName = "AgendaFinanzas.app"
             BlueprintName = "AgendaFinanzas"
             ReferencedContainer = "container:AgendaFinanzas.xcodeproj">

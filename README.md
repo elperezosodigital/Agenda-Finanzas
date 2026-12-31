@@ -20,7 +20,7 @@ Para actualizar, repita los pasos con el ZIP nuevo; los datos no se tocan. Para 
 | | Navegador | Apps de Apple |
 |---|---|---|
 | Inicio con los próximos 8 días, pagos atrasados y total por pagar | Sí | Sí |
-| Eventos y pagos, únicos o repetidos, en cuotas o de monto variable | Sí | Crear, pagar y borrar; editar en el navegador |
+| Eventos y pagos, únicos o repetidos, en cuotas o de monto variable | Sí | Sí |
 | Marcar pagado crea el gasto y ofrece adjuntar el comprobante; saltar un mes | Sí | Sí |
 | Borrar un solo día de un evento repetido, para quién es, ver solo “ocupado” | Sí | Sí |
 | Finanzas propias y compartidas, en colones y dólares, con el total en una sola moneda | Sí | Sí |
